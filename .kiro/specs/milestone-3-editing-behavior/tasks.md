@@ -27,15 +27,15 @@ in this environment).
     - Run install to update lockfile
     - _Requirements: 1.9_
 
-- [ ] 2. Rewrite the eight element extensions to delegate keyboard handling
-  - [ ] 2.1 Replace each extension's `addKeyboardShortcuts` body with delegation to `elementTransitions`
+- [x] 2. Rewrite the eight element extensions to delegate keyboard handling
+  - [x] 2.1 Replace each extension's `addKeyboardShortcuts` body with delegation to `elementTransitions`
     - Enter → `handleEnter`, Tab → `handleTab(editor, false)`, Shift+Tab → `handleTab(editor, true)`
     - Backspace intercepts only when `parentOffset === 0`, then `handleBackspace`
     - Do NOT handle Shift+Enter (HardBreak owns it)
     - Add `level` attribute (default 1) to `SectionHeadingExtension`
     - Keep node schemas/attributes otherwise unchanged
     - _Requirements: 1.1–1.4, 1.6–1.8, 1.11, 9.4_
-  - [ ] 2.2 Wire HardBreak and Tab focus containment into the editor setup
+  - [x] 2.2 Wire HardBreak and Tab focus containment into the editor setup
     - In `ScreenplayEditor.tsx` add `HardBreak.configure({ keepMarks: false })` to EXTENSIONS (after History, before element extensions)
     - Add a document-level extension registering `Tab`/`Shift-Tab` handlers that delegate to `handleTab` and always return `true` so focus never escapes
     - _Requirements: 1.5, 1.9_
@@ -52,8 +52,8 @@ in this environment).
 - [ ] 3. Checkpoint - Keyboard behavior suite
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 4. Document scanning module (characters, locations, headings)
-  - [ ] 4.1 Create `packages/screenplay-editor/src/docScan.ts`
+- [x] 4. Document scanning module (characters, locations, headings)
+  - [x] 4.1 Create `packages/screenplay-editor/src/docScan.ts`
     - `CharacterEntry` interface, `EXT_SUFFIX_RE`, `extractCharacters(doc)` with dedupe/uppercase-normalized keys and counts
     - `SceneHeadingParts` interface, `HEADING_RE`, `parseSceneHeading(text)` tolerant parser
     - `extractLocations(doc)` returning `{ display, key, count }` entries, most frequent first, canonical display form
@@ -65,8 +65,8 @@ in this environment).
     - `extractLocations` frequency ordering and display form
     - _Requirements: 2.5, 3.5_
 
-- [ ] 5. Suggestion computation (characters + scene headings)
-  - [ ] 5.1 Create `packages/screenplay-editor/src/autocomplete/suggest.ts`
+- [x] 5. Suggestion computation (characters + scene headings)
+  - [x] 5.1 Create `packages/screenplay-editor/src/autocomplete/suggest.ts`
     - `SuggestionItem`/`SuggestionKind` types, `CHARACTER_EXTENSIONS`, `TIME_OF_DAY` constants
     - `characterSuggestions(query, characters)`: prefix match, count-desc then alphabetical, self-exclusion, extension variants for top 3, cap 8, empty on blank query
     - `sceneHeadingSuggestions(query, locations)` per the three-phase table (prefix offer / location offer / time-of-day offer)
@@ -91,19 +91,19 @@ in this environment).
     - **Validates: Requirements 2.6, 1.1, 1.4**
     - For generated docs with no matching cues, Enter/Tab must follow element tables exactly (plugin returns false)
 
-- [ ] 7. Editor access layer for React
-  - [ ] 7.1 Create `apps/desktop/src/features/screenplay/EditorContext.tsx` and `editorRegistry.ts`
+- [x] 7. Editor access layer for React
+  - [x] 7.1 Create `apps/desktop/src/features/screenplay/EditorContext.tsx` and `editorRegistry.ts`
     - `EditorContext` + `useEditorInstance()` hook
     - Module-level registry: `registerActiveEditor(editor)` / `getActiveEditor()`
     - _Requirements: 9.2_
-  - [ ] 7.2 Wire registry and context into `ScreenplayEditor.tsx`
+  - [x] 7.2 Wire registry and context into `ScreenplayEditor.tsx`
     - Call `registerActiveEditor(editor)` on setup, `registerActiveEditor(null)` on cleanup
     - Wrap render output in `<EditorContext.Provider value={editor}>`
     - Keep imperative `new Editor` + `forceUpdate` pattern (no `useEditor`)
     - _Requirements: 9.2_
 
 - [ ] 8. Element conversion extension
-  - [ ] 8.1 Create `packages/screenplay-editor/src/conversion/ElementConversionExtension.ts`
+  - [-] 8.1 Create `packages/screenplay-editor/src/conversion/ElementConversionExtension.ts`
     - `CONVERSION_SHORTCUTS` map (Alt+1..8 plus Mod+1..8), `convertBlockTo` command via `setNode` preserving inline content, declare-module Commands typing
     - Verify attribute defaults on conversion: scene_heading `id`/`sceneId` UUIDs, section_heading `level` 1; document the sceneId round-trip loss in code comments
     - Export from package index

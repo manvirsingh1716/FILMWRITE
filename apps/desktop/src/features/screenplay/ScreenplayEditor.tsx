@@ -6,6 +6,7 @@ import { Bold } from '@tiptap/extension-bold'
 import { Italic } from '@tiptap/extension-italic'
 import { Underline } from '@tiptap/extension-underline'
 import { History } from '@tiptap/extension-history'
+import { HardBreak } from '@tiptap/extension-hard-break'
 import {
   ScreenplayDocExtension,
   SceneHeadingExtension,
@@ -18,7 +19,17 @@ import {
   SectionHeadingExtension,
   serializeToScreenplay,
   deserializeFromScreenplay,
+  AutocompleteExtension,
+  ElementConversionExtension,
+  FindReplaceExtension,
+  extractCharacters,
+  extractLocations,
+  filterCharacterSuggestions,
+  filterLocationSuggestions,
+  filterTimeOfDaySuggestions,
 } from '@framewright/screenplay-editor'
+import { EditorInstanceContext } from './EditorContext'
+import { registerActiveEditor } from './editorRegistry'
 import { createEmptyScreenplay, wordCount } from '@framewright/screenplay-model'
 import type { ScreenplayDocument } from '@framewright/screenplay-model'
 import { useProjectStore } from '@/stores'
@@ -36,6 +47,7 @@ const AUTOSAVE_MAX_MS = 10000
 const EXTENSIONS = [
   ScreenplayDocExtension,
   Text,
+  HardBreak,
   Bold,
   Italic,
   Underline,
@@ -48,6 +60,8 @@ const EXTENSIONS = [
   TransitionExtension,
   ShotExtension,
   SectionHeadingExtension,
+  ElementConversionExtension,
+  FindReplaceExtension,
 ]
 
 export function ScreenplayEditor({ projectId: _projectId, docId, initialContent, onSave }: Props) {
@@ -113,7 +127,22 @@ export function ScreenplayEditor({ projectId: _projectId, docId, initialContent,
     const startContent = deserializeFromScreenplay(initialContent ?? createEmptyScreenplay())
 
     const editor = new Editor({
-      extensions: EXTENSIONS,
+      extensions: [
+        ...EXTENSIONS,
+        AutocompleteExtension.configure({
+          getCharacterSuggestions: (query) => {
+            const doc = editorRef.current?.state.doc
+            if (doc == null) return []
+            return filterCharacterSuggestions(query, extractCharacters(doc))
+          },
+          getLocationSuggestions: (query) => {
+            const doc = editorRef.current?.state.doc
+            if (doc == null) return []
+            return filterLocationSuggestions(query, extractLocations(doc))
+          },
+          getTimeSuggestions: (query) => filterTimeOfDaySuggestions(query),
+        }),
+      ],
       content: startContent,
       onUpdate: ({ editor: e }) => {
         scheduleSave(JSON.stringify(e.getJSON()))
@@ -121,6 +150,7 @@ export function ScreenplayEditor({ projectId: _projectId, docId, initialContent,
     })
 
     editorRef.current = editor
+    registerActiveEditor(editor)
     // Force a re-render so EditorContent gets the editor instance
     forceUpdate(n => n + 1)
 
@@ -130,6 +160,7 @@ export function ScreenplayEditor({ projectId: _projectId, docId, initialContent,
       if (pendingContentRef.current != null) void performSave(pendingContentRef.current)
       editor.destroy()
       editorRef.current = null
+      registerActiveEditor(null)
     }
   // Create a fresh editor when the document changes
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -146,13 +177,15 @@ export function ScreenplayEditor({ projectId: _projectId, docId, initialContent,
   }
 
   return (
-    <div
-      ref={containerRef}
-      className="screenplay-editor"
-      style={{ width: '100%' }}
-      onClick={() => { editor.commands.focus() }}
-    >
-      <EditorContent editor={editor} />
-    </div>
+    <EditorInstanceContext.Provider value={editor}>
+      <div
+        ref={containerRef}
+        className="screenplay-editor"
+        style={{ width: '100%' }}
+        onClick={() => { editor.commands.focus() }}
+      >
+        <EditorContent editor={editor} />
+      </div>
+    </EditorInstanceContext.Provider>
   )
 }

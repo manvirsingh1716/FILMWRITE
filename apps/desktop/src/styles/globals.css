@@ -376,3 +376,85 @@ body {
   height: 0;
   pointer-events: none;
 }
+
+/* Find/replace highlights */
+.fr-find-match {
+  background-color: rgba(255, 213, 79, 0.45);
+  border-radius: 2px;
+}
+.fr-find-match-active {
+  background-color: rgba(255, 152, 0, 0.75);
+  outline: 1px solid rgba(255, 152, 0, 1);
+}
+
+/* Autocomplete popup */
+.fr-autocomplete-popup {
+  position: fixed;
+  z-index: 100;
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  min-width: 180px;
+  max-height: 240px;
+  overflow-y: auto;
+  font-family: var(--font-family-mono);
+  font-size: 13px;
+  padding: 4px;
+}
+.fr-autocomplete-item {
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+}
+.fr-autocomplete-item[data-selected='true'] {
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.fr-autocomplete-hint {
+  padding: 2px 10px;
+  font-size: 10px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Focus mode */
+.app-shell[data-focus-mode='true'] .collapsible-sidebar {
+  display: none;
+}
+.app-shell[data-focus-mode='true'] .topbar-secondary {
+  display: none;
+}
+.app-shell[data-focus-mode='true'] .main-canvas {
+  padding-top: 0.5rem;
+}
+
+/* Scene navigator */
+.scene-nav-item {
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-left: 2px solid transparent;
+}
+.scene-nav-item:hover {
+  background-color: var(--color-bg-tertiary);
+}
+.scene-nav-item[data-active='true'] {
+  border-left-color: var(--color-accent);
+  background-color: var(--color-accent-subtle);
+  color: var(--color-text-primary);
+}
+.scene-nav-index {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  margin-right: 6px;
+}

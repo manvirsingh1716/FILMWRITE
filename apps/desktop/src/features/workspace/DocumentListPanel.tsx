@@ -10,9 +10,11 @@ import {
 
 interface Props {
   project: ProjectMetadata
+  /** When true, render without the outer aside/border (embedded in the sidebar) */
+  flat?: boolean
 }
 
-export function DocumentListPanel({ project }: Props) {
+export function DocumentListPanel({ project, flat = false }: Props) {
   const { activeDocument, setActiveDocument } = useProjectStore()
   const [renamingId, setRenamingId] = useState<string | null>(null)
   const [renameValue, setRenameValue] = useState('')
@@ -60,16 +62,20 @@ export function DocumentListPanel({ project }: Props) {
   }
 
   return (
-    <aside
-      style={{
-        width: '240px',
-        display: 'flex',
-        flexDirection: 'column',
-        borderRight: '1px solid var(--color-border-default)',
-        backgroundColor: 'var(--color-bg-secondary)',
-        flexShrink: 0,
-        overflowY: 'auto',
-      }}
+    <div
+      style={
+        flat
+          ? { flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'auto' }
+          : {
+              width: '240px',
+              display: 'flex',
+              flexDirection: 'column',
+              borderRight: '1px solid var(--color-border-default)',
+              backgroundColor: 'var(--color-bg-secondary)',
+              flexShrink: 0,
+              overflowY: 'auto',
+            }
+      }
     >
       <div
         style={{
@@ -269,6 +275,6 @@ export function DocumentListPanel({ project }: Props) {
           </div>
         ))}
       </div>
-    </aside>
+    </div>
   )
 }

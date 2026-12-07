@@ -1,4 +1,5 @@
 import type { Editor } from '@tiptap/core'
+import '@tiptap/extension-hard-break'
 
 /**
  * Pure keyboard rule tables and transition helpers for screenplay elements.

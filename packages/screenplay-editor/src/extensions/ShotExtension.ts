@@ -1,4 +1,12 @@
 import { Node, mergeAttributes } from '@tiptap/core'
+import type { Editor } from '@tiptap/core'
+import {
+  handleEnter,
+  handleShiftEnter,
+  handleTab,
+  handleShiftTab,
+  handleBackspace,
+} from '../keyboard/elementTransitions.js'
 
 declare module '@tiptap/core' {
   interface Commands<ReturnType> {
@@ -27,19 +35,17 @@ export const ShotExtension = Node.create({
 
   addCommands() {
     return {
-      setShot:
-        () =>
-        ({ commands }) =>
-          commands.setNode(this.name),
+      setShot: () => ({ commands }) => commands.setNode(this.name),
     }
   },
 
   addKeyboardShortcuts() {
     return {
-      Enter: ({ editor }) => {
-        if (!editor.isActive('shot')) return false
-        return editor.chain().splitBlock().setNode('action').run()
-      },
+      Enter: ({ editor }: { editor: Editor }) => handleEnter(editor),
+      'Shift-Enter': ({ editor }: { editor: Editor }) => handleShiftEnter(editor),
+      Tab: ({ editor }: { editor: Editor }) => handleTab(editor),
+      'Shift-Tab': ({ editor }: { editor: Editor }) => handleShiftTab(editor),
+      Backspace: ({ editor }: { editor: Editor }) => handleBackspace(editor),
     }
   },
 })

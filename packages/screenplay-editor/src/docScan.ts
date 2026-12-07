@@ -40,7 +40,7 @@ export function extractScenes(doc: ProseMirrorNode): SceneInfo[] {
       const heading = node.textContent.trim()
       const sceneId = (node.attrs as Record<string, unknown>)['sceneId'] as string | undefined
       scenes.push({
-        sceneId: sceneId ?? `scene-${offset}`,
+        sceneId: sceneId ?? `scene-${String(offset)}`,
         heading: heading.length > 0 ? heading : '(unnamed scene)',
         pos: offset,
         index: index++,

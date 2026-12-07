@@ -25,7 +25,7 @@ export function DocumentEditorContainer({ project, document }: Props) {
     let alive = true
 
     openProject({ path: project.path })
-      .catch((e: unknown) => console.warn('[load] open_project (non-fatal):', e))
+      .catch((e: unknown) => { console.warn('[load] open_project (non-fatal):', e) })
       .then(() => {
         if (!alive) return
         console.log('[load] calling load_document', document.id)
@@ -48,14 +48,13 @@ export function DocumentEditorContainer({ project, document }: Props) {
         if (!alive) return
         console.error('[load] load_document error:', e)
         const msg = e != null && typeof e === 'object' && 'message' in e
-          ? String((e as { message: unknown }).message)
+          ? String(e.message)
           : String(e)
         setLoadState({ status: 'error', message: msg })
       })
 
     return () => { alive = false }
   // Re-run only when the document changes
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [document.id, project.id, project.path])
 
   if (loadState.status === 'loading') {
@@ -72,7 +71,7 @@ export function DocumentEditorContainer({ project, document }: Props) {
         <p style={{ margin: 0, color: 'var(--color-error)', fontSize: '0.875rem' }}>Failed to load document.</p>
         <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: '0.75rem', maxWidth: '400px' }}>{loadState.message}</p>
         <button
-          onClick={() => setLoadState({ status: 'loading' })}
+          onClick={() => { setLoadState({ status: 'loading' }) }}
           style={{ padding: '0.375rem 1rem', backgroundColor: 'var(--color-accent)', color: 'var(--color-text-on-accent)', border: 'none', borderRadius: 'var(--radius-md)', cursor: 'pointer', fontSize: '0.875rem' }}
         >
           Retry

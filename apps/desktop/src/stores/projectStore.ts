@@ -4,22 +4,26 @@ import type { DocumentMetadata, ProjectMetadata } from '@framewright/shared-cont
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'error'
 
 interface ProjectState {
-  /** The currently open project, or null if on the library screen. */
   activeProject: ProjectMetadata | null
-  /** The currently selected/active document, or null. */
   activeDocument: DocumentMetadata | null
-  /** View state: 'library' shows the project list; 'workspace' shows the editor shell. */
   view: 'library' | 'workspace'
-  /** Save status of the active document. */
   saveStatus: SaveStatus
-  /** Error message when saveStatus is 'error'. */
   saveError: string | null
+  focusMode: boolean
+  findReplaceVisible: boolean
+  findReplaceMode: 'find' | 'replace'
+  /** Active scene ID for the scene navigator highlight */
+  activeSceneId: string | null
 
-  // Actions
   openProject: (project: ProjectMetadata) => void
   closeProject: () => void
   setActiveDocument: (doc: DocumentMetadata | null) => void
   setSaveStatus: (status: SaveStatus, error?: string) => void
+  toggleFocusMode: () => void
+  setFocusMode: (on: boolean) => void
+  setFindReplaceVisible: (v: boolean) => void
+  setFindReplaceMode: (m: 'find' | 'replace') => void
+  setActiveSceneId: (id: string | null) => void
 }
 
 export const useProjectStore = create<ProjectState>()((set) => ({
@@ -28,26 +32,37 @@ export const useProjectStore = create<ProjectState>()((set) => ({
   view: 'library',
   saveStatus: 'idle',
   saveError: null,
+  focusMode: false,
+  findReplaceVisible: false,
+  findReplaceMode: 'find',
+  activeSceneId: null,
 
-  openProject: (project) => {
-    set({ activeProject: project, activeDocument: null, view: 'workspace' })
-  },
+  openProject: (project) => { set({
+      activeProject: project,
+      activeDocument: null,
+      view: 'workspace',
+      findReplaceVisible: false,
+      focusMode: false,
+    }); },
 
-  closeProject: () => {
-    set({
+  closeProject: () => { set({
       activeProject: null,
       activeDocument: null,
       view: 'library',
       saveStatus: 'idle',
       saveError: null,
-    })
-  },
+      findReplaceVisible: false,
+      focusMode: false,
+      activeSceneId: null,
+    }); },
 
-  setActiveDocument: (doc) => {
-    set({ activeDocument: doc })
-  },
+  setActiveDocument: (doc) => { set({ activeDocument: doc, findReplaceVisible: false, activeSceneId: null }); },
 
-  setSaveStatus: (status, error) => {
-    set({ saveStatus: status, saveError: error ?? null })
-  },
+  setSaveStatus: (status, error) => { set({ saveStatus: status, saveError: error ?? null }); },
+
+  toggleFocusMode: () => { set((s) => ({ focusMode: !s.focusMode })); },
+  setFocusMode: (on) => { set({ focusMode: on }); },
+  setFindReplaceVisible: (v) => { set({ findReplaceVisible: v }); },
+  setFindReplaceMode: (m) => { set({ findReplaceMode: m }); },
+  setActiveSceneId: (id) => { set({ activeSceneId: id }); },
 }))

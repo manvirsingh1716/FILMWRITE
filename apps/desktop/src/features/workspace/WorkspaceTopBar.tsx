@@ -1,6 +1,7 @@
 import { useProjectStore } from '@/stores'
 import type { SaveStatus } from '@/stores'
 import type { DocumentMetadata, ProjectMetadata } from '@framewright/shared-contracts'
+import { ElementMenu, useDocumentStats, useEditorInstance } from '@/features/screenplay'
 
 interface Props {
   project: ProjectMetadata
@@ -27,14 +28,40 @@ function SaveIndicator({ status, error }: { status: SaveStatus; error: string | 
           : 'transparent'
 
   return (
-    <span aria-live="polite" style={{ fontSize: '0.75rem', color, transition: 'color 200ms' }}>
+    <span
+      aria-live="polite"
+      style={{ fontSize: '0.75rem', color, transition: 'color 200ms' }}
+    >
       {text}
     </span>
   )
 }
 
+function StatsBadge() {
+  const editor = useEditorInstance()
+  const stats = useDocumentStats(editor)
+  return (
+    <span
+      style={{
+        fontSize: '0.6875rem',
+        color: 'var(--color-text-muted)',
+        whiteSpace: 'nowrap',
+        userSelect: 'none',
+      }}
+      title={`${String(stats.words)} words · ≈${String(stats.approxPages)} pages · ≈${String(stats.approxRuntimeMin)} min runtime`}
+    >
+      {stats.words} words · ≈{stats.approxRuntimeMin} min
+    </span>
+  )
+}
+
 export function WorkspaceTopBar({ project, activeDocument }: Props) {
-  const { closeProject, saveStatus, saveError } = useProjectStore()
+  const { closeProject, saveStatus, saveError, focusMode, toggleFocusMode, setFindReplaceVisible, setFindReplaceMode } =
+    useProjectStore()
+
+  const isMac = typeof navigator !== 'undefined' && /mac/i.test(navigator.userAgent)
+  const modKey = isMac ? '⌘' : 'Ctrl+'
+
   return (
     <header
       style={{
@@ -42,31 +69,36 @@ export function WorkspaceTopBar({ project, activeDocument }: Props) {
         display: 'flex',
         alignItems: 'center',
         padding: '0 1rem',
-        gap: '0.75rem',
+        gap: '0.5rem',
         borderBottom: '1px solid var(--color-border-default)',
         backgroundColor: 'var(--color-bg-secondary)',
         flexShrink: 0,
       }}
     >
-      <button
-        onClick={closeProject}
-        style={{
-          background: 'none',
-          border: 'none',
-          cursor: 'pointer',
-          color: 'var(--color-text-muted)',
-          fontSize: '0.875rem',
-          padding: '0.25rem 0.5rem',
-          borderRadius: 'var(--radius-sm)',
-        }}
-        aria-label="Back to project library"
-      >
-        ←
-      </button>
-      <span style={{ fontWeight: 600, color: 'var(--color-text-primary)', fontSize: '0.9375rem' }}>
-        {project.name}
-      </span>
-      {activeDocument != null && (
+      {!focusMode && (
+        <button
+          onClick={closeProject}
+          style={{
+            background: 'none',
+            border: 'none',
+            cursor: 'pointer',
+            color: 'var(--color-text-muted)',
+            fontSize: '0.875rem',
+            padding: '0.25rem 0.5rem',
+            borderRadius: 'var(--radius-sm)',
+          }}
+          aria-label="Back to project library"
+          title="Back to library"
+        >
+          ←
+        </button>
+      )}
+      {!focusMode && (
+        <span style={{ fontWeight: 600, color: 'var(--color-text-primary)', fontSize: '0.9375rem' }}>
+          {project.name}
+        </span>
+      )}
+      {activeDocument != null && !focusMode && (
         <>
           <span style={{ color: 'var(--color-text-muted)' }}>/</span>
           <span style={{ color: 'var(--color-text-secondary)', fontSize: '0.9375rem' }}>
@@ -74,7 +106,51 @@ export function WorkspaceTopBar({ project, activeDocument }: Props) {
           </span>
         </>
       )}
-      <div style={{ marginLeft: 'auto' }}>
+
+      {activeDocument != null && (
+        <div className="topbar-secondary" style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', marginLeft: '0.75rem' }}>
+          <ElementMenu />
+          <button
+            onClick={() => {
+              setFindReplaceMode('find')
+              setFindReplaceVisible(true)
+            }}
+            style={{
+              padding: '0.25rem 0.625rem',
+              fontSize: '0.75rem',
+              border: '1px solid var(--color-border-default)',
+              borderRadius: 'var(--radius-md)',
+              background: 'transparent',
+              color: 'var(--color-text-secondary)',
+              cursor: 'pointer',
+            }}
+            title={`Find (${modKey}F)`}
+            aria-label="Find in screenplay"
+          >
+            🔍
+          </button>
+          <button
+            onClick={toggleFocusMode}
+            style={{
+              padding: '0.25rem 0.625rem',
+              fontSize: '0.75rem',
+              border: '1px solid var(--color-border-default)',
+              borderRadius: 'var(--radius-md)',
+              background: focusMode ? 'var(--color-accent)' : 'transparent',
+              color: focusMode ? 'var(--color-text-on-accent)' : 'var(--color-text-secondary)',
+              cursor: 'pointer',
+            }}
+            title={`Focus mode (${modKey}Shift+F)`}
+            aria-label="Toggle focus mode"
+            aria-pressed={focusMode}
+          >
+            {focusMode ? '⤢ Exit Focus' : 'Focus'}
+          </button>
+        </div>
+      )}
+
+      <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        {activeDocument != null && <StatsBadge />}
         <SaveIndicator status={saveStatus} error={saveError} />
       </div>
     </header>

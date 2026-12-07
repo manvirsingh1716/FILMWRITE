@@ -45,6 +45,11 @@
         "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796632310448
+      },
+      {
+        "executionId": "a0fb489c-6b3f-4874-9e52-930e29f598ab",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796634555106
       }
     ],
     "2.2 Wire HardBreak and Tab focus containment into the editor setup": [
@@ -52,6 +57,11 @@
         "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796631500759
+      },
+      {
+        "executionId": "a0fb489c-6b3f-4874-9e52-930e29f598ab",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796634562962
       }
     ],
     "3. Checkpoint - Keyboard behavior suite": [
@@ -71,6 +81,11 @@
         "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796632310503
+      },
+      {
+        "executionId": "a0fb489c-6b3f-4874-9e52-930e29f598ab",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796634563050
       }
     ],
     "5.1 Create `packages/screenplay-editor/src/autocomplete/suggest.ts`": [
@@ -78,6 +93,16 @@
         "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796631500912
+      },
+      {
+        "executionId": "a0fb489c-6b3f-4874-9e52-930e29f598ab",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796634590115
+      },
+      {
+        "executionId": "a0fb489c-6b3f-4874-9e52-930e29f598ab",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796635018147
       }
     ],
     "6.1 Create `packages/screenplay-editor/src/autocomplete/AutocompleteExtension.ts`": [
@@ -92,6 +117,11 @@
         "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796631501000
+      },
+      {
+        "executionId": "a0fb489c-6b3f-4874-9e52-930e29f598ab",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796635026737
       }
     ],
     "7.2 Wire registry and context into `ScreenplayEditor.tsx`": [
@@ -99,6 +129,11 @@
         "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796631501047
+      },
+      {
+        "executionId": "a0fb489c-6b3f-4874-9e52-930e29f598ab",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796635039314
       }
     ],
     "8.1 Create `packages/screenplay-editor/src/conversion/ElementConversionExtension.ts`": [
@@ -106,6 +141,11 @@
         "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796631501107
+      },
+      {
+        "executionId": "a0fb489c-6b3f-4874-9e52-930e29f598ab",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796635049298
       }
     ],
     "9.1 Create `apps/desktop/src/features/screenplay/AutocompletePopup.tsx` and styles": [
@@ -134,6 +174,11 @@
         "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796631501308
+      },
+      {
+        "executionId": "a0fb489c-6b3f-4874-9e52-930e29f598ab",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796635049568
       }
     ],
     "12.1 Extend `projectStore.ts` with focus mode and find/replace state": [
@@ -218,6 +263,34 @@
         "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796632297038
+      }
+    ],
+    "2. Rewrite the eight element extensions to delegate keyboard handling": [
+      {
+        "executionId": "a0fb489c-6b3f-4874-9e52-930e29f598ab",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796634563003
+      }
+    ],
+    "4. Document scanning module (characters, locations, headings)": [
+      {
+        "executionId": "a0fb489c-6b3f-4874-9e52-930e29f598ab",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796634563095
+      }
+    ],
+    "5. Suggestion computation (characters + scene headings)": [
+      {
+        "executionId": "a0fb489c-6b3f-4874-9e52-930e29f598ab",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796635018202
+      }
+    ],
+    "7. Editor access layer for React": [
+      {
+        "executionId": "a0fb489c-6b3f-4874-9e52-930e29f598ab",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796635039346
       }
     ]
   }

@@ -28,35 +28,24 @@ export const TransitionExtension = Node.create({
   renderHTML({ HTMLAttributes }) {
     return [
       'div',
-      mergeAttributes(HTMLAttributes, {
-        'data-type': 'transition',
-        class: 'screenplay-transition',
-      }),
+      mergeAttributes(HTMLAttributes, { 'data-type': 'transition', class: 'screenplay-transition' }),
       0,
     ]
   },
 
   addCommands() {
     return {
-      setTransition:
-        () =>
-        ({ commands }) =>
-          commands.setNode(this.name),
+      setTransition: () => ({ commands }) => commands.setNode(this.name),
     }
   },
 
   addKeyboardShortcuts() {
     return {
-      Enter: ({ editor }) => {
-        if (!editor.isActive('transition')) return false
-        return editor.chain().splitBlock().setNode('action').run()
-      },
-      Tab: ({ editor }) => {
-        if (editor.isActive('transition')) {
-          return editor.chain().setNode('scene_heading').run()
-        }
-        return false
-      },
+      Enter: ({ editor }: { editor: Editor }) => handleEnter(editor),
+      'Shift-Enter': ({ editor }: { editor: Editor }) => handleShiftEnter(editor),
+      Tab: ({ editor }: { editor: Editor }) => handleTab(editor),
+      'Shift-Tab': ({ editor }: { editor: Editor }) => handleShiftTab(editor),
+      Backspace: ({ editor }: { editor: Editor }) => handleBackspace(editor),
     }
   },
 })
