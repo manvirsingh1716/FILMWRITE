@@ -1,4 +1,6 @@
+import { useState as _useState } from 'react'
 import { useState } from 'react'
+import { SettingsScreen } from '@/features/settings/SettingsScreen'
 import { open as openDialog } from '@tauri-apps/plugin-dialog'
 import { useRecentProjects, useOpenProject } from './hooks'
 import { RecentProjectsList } from './RecentProjectsList'
@@ -6,6 +8,7 @@ import { CreateProjectModal } from './CreateProjectModal'
 
 export function ProjectLibraryScreen() {
   const [showCreateModal, setShowCreateModal] = useState(false)
+  const [showSettings, setShowSettings] = useState(false)
   const { data: recentProjects, isLoading, error } = useRecentProjects()
   const openMutation = useOpenProject()
 
@@ -93,6 +96,24 @@ export function ProjectLibraryScreen() {
           >
             Open Project…
           </button>
+          <button
+            onClick={() => {
+              setShowSettings(true)
+            }}
+            style={{
+              padding: '0.625rem 1rem',
+              backgroundColor: 'transparent',
+              color: 'var(--color-text-muted)',
+              border: '1px solid transparent',
+              borderRadius: 'var(--radius-md)',
+              cursor: 'pointer',
+              fontSize: '0.875rem',
+              textAlign: 'left',
+              marginTop: 'auto',
+            }}
+          >
+            ⚙ Settings
+          </button>
         </aside>
         <section style={{ flex: 1, padding: '1.5rem 2rem', overflowY: 'auto' }}>
           <h2
@@ -130,6 +151,13 @@ export function ProjectLibraryScreen() {
         <CreateProjectModal
           onClose={() => {
             setShowCreateModal(false)
+          }}
+        />
+      )}
+      {showSettings && (
+        <SettingsScreen
+          onClose={() => {
+            setShowSettings(false)
           }}
         />
       )}

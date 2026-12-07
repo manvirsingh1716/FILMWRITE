@@ -44,6 +44,14 @@ import {
   ExportPdfResultSchema,
   CountPagesResultSchema,
   PreviewPagesResultSchema,
+  type ImportFountainFileRequest,
+  type ImportResult,
+  type ExportFountainFileRequest,
+  type ExportFileResult,
+  type BackupResult,
+  ImportResultSchema,
+  ExportFileResultSchema,
+  BackupResultSchema,
 } from '@framewright/shared-contracts'
 
 /**
@@ -203,4 +211,52 @@ export async function countPages(request: CountPagesRequest): Promise<CountPages
 export async function previewPages(request: PreviewPagesRequest): Promise<PreviewPagesResult> {
   const raw = await invoke<unknown>('preview_pages', { request })
   return PreviewPagesResultSchema.parse(raw)
+}
+
+// ─── Interchange (Fountain / plain text / backup) ───────────────────────────
+
+export async function importFountainFile(
+  request: ImportFountainFileRequest,
+): Promise<ImportResult> {
+  const raw = await invoke<unknown>('import_fountain_file', { request })
+  return ImportResultSchema.parse(raw)
+}
+
+export async function importTextFile(request: ImportFountainFileRequest): Promise<ImportResult> {
+  const raw = await invoke<unknown>('import_text_file', { request })
+  return ImportResultSchema.parse(raw)
+}
+
+export async function exportFountainFile(
+  request: ExportFountainFileRequest,
+): Promise<ExportFileResult> {
+  const raw = await invoke<unknown>('export_fountain_file', { request })
+  return ExportFileResultSchema.parse(raw)
+}
+
+export async function exportTextFile(
+  request: ExportFountainFileRequest,
+): Promise<ExportFileResult> {
+  const raw = await invoke<unknown>('export_text_file', { request })
+  return ExportFileResultSchema.parse(raw)
+}
+
+export async function backupProject(
+  projectId: string,
+  destinationDir: string,
+): Promise<BackupResult> {
+  const raw = await invoke<unknown>('backup_project', {
+    request: { project_id: projectId, destination_dir: destinationDir },
+  })
+  return BackupResultSchema.parse(raw)
+}
+
+export async function exportProjectArchive(
+  projectId: string,
+  outputPath: string,
+): Promise<ExportFileResult> {
+  const raw = await invoke<unknown>('export_project_archive', {
+    request: { project_id: projectId, output_path: outputPath },
+  })
+  return ExportFileResultSchema.parse(raw)
 }

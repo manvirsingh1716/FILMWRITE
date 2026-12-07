@@ -1,3 +1,5 @@
+import { BackupPanel } from './BackupPanel'
+import { SettingsScreen } from '@/features/settings/SettingsScreen'
 import { useState } from 'react'
 import { useProjectStore } from '@/stores'
 import type { SaveStatus } from '@/stores'
@@ -5,6 +7,7 @@ import type { DocumentMetadata, ProjectMetadata } from '@framewright/shared-cont
 import {
   ElementMenu,
   ExportDialog,
+  ImportDialog,
   PrintPreviewPanel,
   useDocumentStats,
   useEditorInstance,
@@ -73,6 +76,9 @@ export function WorkspaceTopBar({ project, activeDocument }: Props) {
   } = useProjectStore()
   const [showExport, setShowExport] = useState(false)
   const [showPreview, setShowPreview] = useState(false)
+  const [showImport, setShowImport] = useState(false)
+  const [showBackup, setShowBackup] = useState(false)
+  const [showSettings, setShowSettings] = useState(false)
 
   const isMac = typeof navigator !== 'undefined' && /mac/i.test(navigator.userAgent)
   const modKey = isMac ? '⌘' : 'Ctrl+'
@@ -168,6 +174,42 @@ export function WorkspaceTopBar({ project, activeDocument }: Props) {
           </button>
           <button
             onClick={() => {
+              setShowImport(true)
+            }}
+            style={{
+              padding: '0.25rem 0.625rem',
+              fontSize: '0.75rem',
+              border: '1px solid var(--color-border-default)',
+              borderRadius: 'var(--radius-md)',
+              background: 'transparent',
+              color: 'var(--color-text-secondary)',
+              cursor: 'pointer',
+            }}
+            title="Import Fountain or text file"
+            aria-label="Import screenplay"
+          >
+            Import
+          </button>
+          <button
+            onClick={() => {
+              setShowBackup(true)
+            }}
+            style={{
+              padding: '0.25rem 0.625rem',
+              fontSize: '0.75rem',
+              border: '1px solid var(--color-border-default)',
+              borderRadius: 'var(--radius-md)',
+              background: 'transparent',
+              color: 'var(--color-text-secondary)',
+              cursor: 'pointer',
+            }}
+            title="Backup project"
+            aria-label="Backup project"
+          >
+            ⋯
+          </button>
+          <button
+            onClick={() => {
               setShowPreview(true)
             }}
             style={{
@@ -222,9 +264,49 @@ export function WorkspaceTopBar({ project, activeDocument }: Props) {
           }}
         />
       )}
+      {showImport && activeProject != null && (
+        <ImportDialog
+          project={activeProject}
+          onClose={() => {
+            setShowImport(false)
+          }}
+        />
+      )}
+      {showBackup && (
+        <BackupPanel
+          onClose={() => {
+            setShowBackup(false)
+          }}
+        />
+      )}
 
+      {showSettings && (
+        <SettingsScreen
+          onClose={() => {
+            setShowSettings(false)
+          }}
+        />
+      )}
       <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
         {activeDocument != null && <StatsBadge />}
+        <button
+          onClick={() => {
+            setShowSettings(true)
+          }}
+          style={{
+            background: 'none',
+            border: 'none',
+            cursor: 'pointer',
+            color: 'var(--color-text-muted)',
+            fontSize: '1rem',
+            padding: '0.25rem 0.375rem',
+            borderRadius: 'var(--radius-sm)',
+          }}
+          aria-label="Settings"
+          title="Settings"
+        >
+          ⚙
+        </button>
         <SaveIndicator status={saveStatus} error={saveError} />
       </div>
     </header>

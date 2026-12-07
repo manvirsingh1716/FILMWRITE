@@ -1,0 +1,194 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `apps/desktop/src-tauri/src/infrastructure/fountain/` with `mod.rs`, `model.rs`, `parser.rs`, `export.rs`, `tests.rs`; wire `pub mod fountain;` in `infrastructure/mod.rs`": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103062
+      }
+    ],
+    "1.2 Add `zip = \"2\"` and dev `proptest = \"1\"` to workspace `Cargo.toml`; confirm `cargo check` passes with empty stubs": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103128
+      }
+    ],
+    "2.1 Implement `model.rs`: `AstBlock` (incl. `AsAction`, `Dropped`), `TitlePageAst`, `FountainAst`, `PositionedBlock`, `ImportWarning`, `WarningKind`, `ParseMode` exactly per design §Data models": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103183
+      }
+    ],
+    "2.2 Add `ImportWarning`, `WarningKind`, `ElementCounts`, `ExportWarning` TS types to `packages/shared-contracts` with kind → icon mapping helper for the review dialog": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103247
+      }
+    ],
+    "3.1 Implement `parse_fountain(source, ParseMode)` line loop per the design pseudocode: blank-line block splitting, title-page section detection (`Title:`/`Credit:`/`Author:`/… keys, multi-line values, unknown keys → `notes` + warning), dropped constructs (`[[ ]]`, `/* */`, `===`/`***` with warnings), section levels 1–6, centered `>text<` → `AsAction`, forced `. @ > !` sigils, scene-prefix match (case-insensitive, `#N#` suffix warn+strip), ALL-CAPS transition (`TO:`), shot keyword list, character detection with non-blank-next-line rule and dual `^` warning, `dialogue-consume` splitting parentheticals and joining consecutive lines with `\\n`": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103281
+      }
+    ],
+    "3.2 Implement `ParseMode::PlainText` differences: no sigils (`. @ > ! # ~ [[ ]]` are literal), no title page, merged `INT/EXT.` prefixes, transition only when *not* followed by a non-blank line (else action + `HeuristicGuess`), and a `HeuristicGuess` warning on every heuristically classified element": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103328
+      }
+    ],
+    "4.1 Implement `import_fountain` / `import_plain_text` returning `ImportResult { content_json, title_page, warnings, element_counts }`; emit node JSON in the exact `packages/screenplay-model` shape (`doc`/`schemaVersion`/`content`, `attrs.level` for section headings), inline-mark run parsing with merged adjacent runs and no zero-length runs, `AsAction` → `action`, `Dropped` → node skipped (warning already emitted by parser), empty input → one empty action node + `file was empty` warning": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103380
+      }
+    ],
+    "4.2 Implement the node-JSON → AST walker (reverse direction) used by export: mirrors `pdf/parse.rs::walk_node`, preserves `section_heading` and bold/italic/underline marks, defensive `UnknownNode` warning for unrecognized node types": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103415
+      }
+    ],
+    "5.1 Implement `export_fountain(content_json, title_page) -> Result<String, Vec<ExportIssue>>`: title-page block first (non-empty keys only), two blank lines before scene headings, forced sigils when the candidate line would re-parse as another element (reuse the classifier on the candidate before emitting), `\\\\*`/`\\\\_` escaping of literals, `***bold italic***`, empty character → `@` + warning, control-character sanitization with warning": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103465
+      }
+    ],
+    "5.2 Implement plain-text emission (no sigils): uppercase scene headings/transitions/shots, blank-line separation, `== text ==` for `section_heading`, empty document → title page only / empty file + warning": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103522
+      }
+    ],
+    "6.1 Implement proptest generator for supported-subset `ScreenplayDocument` (node types, marks, levels, text without control chars); write `PROPERTY fountain_round_trip` asserting `normalize(import(export(doc))) == normalize(doc)` and zero import warnings (Property P1)": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103573
+      }
+    ],
+    "6.2 Write `PROPERTY plain_text_import_never_loses_text`: every non-blank source line's text appears in the imported document's node texts, differing classifications carry `HeuristicGuess` warnings (Property P4)": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103627
+      }
+    ],
+    "7. Checkpoint — fountain module complete": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103676
+      }
+    ],
+    "8.1 Add the `title_page` table migration in `migrations/app/<next>/` exactly per design §Data models (PK `doc_id`, cascade delete, defaults, `updated_at`)": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103719
+      }
+    ],
+    "8.2 Add `load_title_page` / `save_title_page` in the document service or command layer (upsert on save, loaded with document); `import_fountain_file` writes the row from `TitlePageAst`; `export_fountain_file` reads it": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103768
+      }
+    ],
+    "9.1 Implement `import_fountain_file` and `import_text_file` per the import sequence: UTF-8 read (hard error with byte offset), pure convert, insert document row + content (schema_version 1, word_count) + `title_page` row, return `{document, element_counts, warnings}`; register in `lib.rs`": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103815
+      }
+    ],
+    "9.2 Implement `export_fountain_file` and `export_text_file`: load content + title_page, pure convert, atomic temp+fsync+rename write, return `{output_path, warnings}`": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103859
+      }
+    ],
+    "10.1 Implement `create_backup`: `<dest>/<name>-backup-<UTC YYYYMMDD-HHMMSS>/` with `VACUUM INTO` on the live pool (bound parameter), byte-copy `project.json`, recursive copy `assets/` + `exports/` (skip symlinks + warn), never copy `backups/` itself, `PRAGMA quick_check` → `sqlite_ok` in `BackupManifest`": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103897
+      }
+    ],
+    "10.2 Implement `rotate_backups(dir, keep=5)` (lexicographic timestamp sort, per-entry delete failure = warning) and `restore_backup` (refuse existing target, per-entry resolved-path containment check → `PathIssue` warning on escape, validate `project.json` parses before success)": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103949
+      }
+    ],
+    "10.3 Implement `backup_project`, `restore_backup`, `list_backups` commands; wire the automatic open-path backup into `project_service::open_project` (after the single-writer guard, non-fatal on failure)": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643103999
+      }
+    ],
+    "11.1 Implement `export_archive`: zip whole project dir (skip `backups/`, junk files, symlinks), sorted deterministic entry order, normalized entry timestamps, Deflated, temp file `.<name>.tmp-<uuid>` + fsync + rename, `spawn_blocking` in the command; register `export_project_archive` in `lib.rs`": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643104049
+      }
+    ],
+    "12. Checkpoint — backend complete": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643104098
+      }
+    ],
+    "13.1 Implement `ImportDialog.tsx`: File > Import menu (Fountain `.fountain,.txt` / Plain text `.txt`) in `WorkspaceTopBar.tsx`, native open dialog, name field defaulting to file stem, calls the import command, opens the review dialog on success": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643104139
+      }
+    ],
+    "13.2 Implement `ImportReviewDialog.tsx`: element summary table from `ElementCounts`, warnings list (kind icon, line number, monospace excerpt), `HeuristicGuess` badges on plain-text heuristics, Keep (navigate to imported doc) / Discard (confirm step, then existing `delete_document`, stay in workspace)": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643104185
+      }
+    ],
+    "14.1 Extend `ExportDialog.tsx`: format selector (PDF / Fountain / Plain text), title-page fields initialized via `load_title_page` and saved via `save_title_page` on export, native save dialog with `.fountain`/`.txt` filter, post-export summary (element count, warning count, path) using the existing toast/status pattern": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643104241
+      }
+    ],
+    "15.1 Implement `BackupPanel.tsx` (Settings entry): Back Up Now (destination picker → `backup_project`), Restore Backup (backup dir + restore dir pickers → `restore_backup`), Export Project Archive (`.zip` save dialog → `export_project_archive`), internal backups list from `list_backups` (name, timestamp, size)": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643104293
+      }
+    ],
+    "16. Final checkpoint — full milestone": [
+      {
+        "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796643104347
+      }
+    ]
+  }
+}

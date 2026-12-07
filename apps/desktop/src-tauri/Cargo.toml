@@ -33,6 +33,7 @@ sqlx = { version = "0.9", features = ["sqlite", "runtime-tokio", "macros", "migr
 uuid = { version = "1", features = ["v4", "serde"] }
 time = { version = "0.3", features = ["serde", "serde-well-known", "formatting", "macros"] }
 printpdf = "0.7"
+zip = { workspace = true }
 
 [dev-dependencies]
 tempfile = "3"

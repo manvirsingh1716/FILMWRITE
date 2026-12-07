@@ -64,6 +64,14 @@ pub fn run() {
             commands::export::export_pdf,
             commands::export::count_pages,
             commands::export::preview_pages,
+            commands::import_export::import_fountain_file,
+            commands::import_export::import_text_file,
+            commands::import_export::export_fountain_file,
+            commands::import_export::export_text_file,
+            commands::import_export::backup_project,
+            commands::import_export::restore_backup,
+            commands::import_export::export_project_archive,
+            commands::import_export::list_backups,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

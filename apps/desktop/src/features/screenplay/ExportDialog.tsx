@@ -1,7 +1,7 @@
 import { useState, type SyntheticEvent } from 'react'
 import { save as saveDialog } from '@tauri-apps/plugin-dialog'
 import type { DocumentMetadata, ProjectMetadata } from '@framewright/shared-contracts'
-import { exportPdf } from '@/lib/tauri'
+import { exportFountainFile, exportPdf, exportTextFile } from '@/lib/tauri'
 import { getActiveEditor } from './editorRegistry'
 
 interface Props {
@@ -10,7 +10,10 @@ interface Props {
   onClose: () => void
 }
 
+type ExportFormat = 'pdf' | 'fountain' | 'text'
+
 export function ExportDialog({ project, document: doc, onClose }: Props) {
+  const [format, setFormat] = useState<ExportFormat>('pdf')
   const [title, setTitle] = useState(doc.name)
   const [writtenBy, setWrittenBy] = useState('Written by')
   const [author, setAuthor] = useState('')
@@ -23,10 +26,17 @@ export function ExportDialog({ project, document: doc, onClose }: Props) {
   const [warnings, setWarnings] = useState<string[]>([])
 
   const pickPath = async () => {
+    const ext = format === 'pdf' ? '.pdf' : format === 'fountain' ? '.fountain' : '.txt'
+    const filters: { name: string; extensions: string[] }[] =
+      format === 'pdf'
+        ? [{ name: 'PDF', extensions: ['pdf'] }]
+        : format === 'fountain'
+          ? [{ name: 'Fountain', extensions: ['fountain', 'txt'] }]
+          : [{ name: 'Text', extensions: ['txt'] }]
     const selected = await saveDialog({
-      defaultPath: outputPath,
-      filters: [{ name: 'PDF', extensions: ['pdf'] }],
-      title: 'Export screenplay as PDF',
+      defaultPath: doc.name + ext,
+      filters,
+      title: 'Export screenplay',
     })
     if (typeof selected === 'string') {
       setOutputPath(selected)
@@ -49,19 +59,47 @@ export function ExportDialog({ project, document: doc, onClose }: Props) {
     setSuccess(null)
     setWarnings([])
     try {
-      const result = await exportPdf({
-        project_id: project.id,
-        doc_id: doc.id,
-        content_json: JSON.stringify(editor.getJSON()),
-        title,
-        written_by: writtenBy.trim() || 'Written by',
-        author,
-        contact,
-        draft_date: draftDate,
-        output_path: outputPath,
-      })
-      setSuccess({ pages: result.pages, path: result.output_path })
-      if (result.warnings.length > 0) setWarnings(result.warnings)
+      if (format === 'pdf') {
+        const result = await exportPdf({
+          project_id: project.id,
+          doc_id: doc.id,
+          content_json: JSON.stringify(editor.getJSON()),
+          title,
+          written_by: writtenBy.trim() || 'Written by',
+          author,
+          contact,
+          draft_date: draftDate,
+          output_path: outputPath,
+        })
+        setSuccess({ pages: result.pages, path: result.output_path })
+        if (result.warnings.length > 0) setWarnings(result.warnings)
+      } else if (format === 'fountain') {
+        const ext = '.fountain'
+        const path = outputPath.endsWith(ext) ? outputPath : outputPath.replace(/\.\w+$/, '') + ext
+        const result = await exportFountainFile({
+          project_id: project.id,
+          doc_id: doc.id,
+          output_path: path,
+          title,
+          author,
+          contact,
+          draft_date: draftDate,
+        })
+        setSuccess({ pages: 0, path: result.output_path })
+      } else {
+        const ext = '.txt'
+        const path = outputPath.endsWith(ext) ? outputPath : outputPath.replace(/\.\w+$/, '') + ext
+        const result = await exportTextFile({
+          project_id: project.id,
+          doc_id: doc.id,
+          output_path: path,
+          title,
+          author,
+          contact,
+          draft_date: draftDate,
+        })
+        setSuccess({ pages: 0, path: result.output_path })
+      }
     } catch (err) {
       const msg =
         err != null && typeof err === 'object' && 'message' in err
@@ -91,14 +129,14 @@ export function ExportDialog({ project, document: doc, onClose }: Props) {
     maxWidth: '440px',
     boxShadow: 'var(--shadow-lg)',
   }
-  const label: React.CSSProperties = {
+  const lbl: React.CSSProperties = {
     display: 'block',
     fontSize: '0.75rem',
     fontWeight: 500,
     marginBottom: '0.25rem',
     color: 'var(--color-text-secondary)',
   }
-  const input: React.CSSProperties = {
+  const inp: React.CSSProperties = {
     width: '100%',
     padding: '0.4rem 0.6rem',
     backgroundColor: 'var(--color-bg-secondary)',
@@ -118,6 +156,12 @@ export function ExportDialog({ project, document: doc, onClose }: Props) {
     color: 'var(--color-text-primary)',
   }
 
+  const formats: { id: ExportFormat; label: string }[] = [
+    { id: 'pdf', label: 'PDF' },
+    { id: 'fountain', label: 'Fountain' },
+    { id: 'text', label: 'Plain Text' },
+  ]
+
   return (
     <div style={overlay} role="presentation" onClick={onClose}>
       <div
@@ -130,13 +174,13 @@ export function ExportDialog({ project, document: doc, onClose }: Props) {
         }}
       >
         <h2 id="export-title" style={{ margin: '0 0 1rem', fontSize: '1.125rem' }}>
-          Export PDF
+          Export Screenplay
         </h2>
 
         {success != null ? (
           <div style={{ textAlign: 'center', padding: '1rem 0' }}>
             <p style={{ color: 'var(--color-success)', fontWeight: 600, margin: '0 0 0.5rem' }}>
-              ✓ Exported {success.pages} pages
+              ✓ Exported{success.pages > 0 ? ` ${String(success.pages)} pages` : ''}
             </p>
             <p
               style={{
@@ -163,13 +207,40 @@ export function ExportDialog({ project, document: doc, onClose }: Props) {
           </div>
         ) : (
           <form onSubmit={handleSubmit}>
+            {/* Format selector */}
+            <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
+              {formats.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => {
+                    setFormat(f.id)
+                  }}
+                  style={{
+                    flex: 1,
+                    padding: '0.4rem',
+                    fontSize: '0.8125rem',
+                    border: `1.5px solid ${format === f.id ? 'var(--color-accent)' : 'var(--color-border-default)'}`,
+                    borderRadius: 'var(--radius-md)',
+                    background: format === f.id ? 'var(--color-accent-subtle)' : 'transparent',
+                    color: format === f.id ? 'var(--color-accent)' : 'var(--color-text-secondary)',
+                    cursor: 'pointer',
+                    fontWeight: format === f.id ? 600 : 400,
+                  }}
+                  aria-pressed={format === f.id}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+
             <div style={{ marginBottom: '0.75rem' }}>
-              <label htmlFor="exp-title" style={label}>
+              <label htmlFor="exp-title" style={lbl}>
                 Title
               </label>
               <input
                 id="exp-title"
-                style={input}
+                style={inp}
                 value={title}
                 onChange={(e) => {
                   setTitle(e.target.value)
@@ -177,27 +248,29 @@ export function ExportDialog({ project, document: doc, onClose }: Props) {
                 autoFocus
               />
             </div>
-            <div style={{ marginBottom: '0.75rem' }}>
-              <label htmlFor="exp-by" style={label}>
-                Attribution line
-              </label>
-              <input
-                id="exp-by"
-                style={input}
-                value={writtenBy}
-                onChange={(e) => {
-                  setWrittenBy(e.target.value)
-                }}
-              />
-            </div>
+            {format === 'pdf' && (
+              <div style={{ marginBottom: '0.75rem' }}>
+                <label htmlFor="exp-by" style={lbl}>
+                  Attribution line
+                </label>
+                <input
+                  id="exp-by"
+                  style={inp}
+                  value={writtenBy}
+                  onChange={(e) => {
+                    setWrittenBy(e.target.value)
+                  }}
+                />
+              </div>
+            )}
             <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '0.75rem' }}>
               <div style={{ flex: 1 }}>
-                <label htmlFor="exp-author" style={label}>
+                <label htmlFor="exp-author" style={lbl}>
                   Author
                 </label>
                 <input
                   id="exp-author"
-                  style={input}
+                  style={inp}
                   value={author}
                   onChange={(e) => {
                     setAuthor(e.target.value)
@@ -206,12 +279,12 @@ export function ExportDialog({ project, document: doc, onClose }: Props) {
                 />
               </div>
               <div style={{ flex: 1 }}>
-                <label htmlFor="exp-draft" style={label}>
+                <label htmlFor="exp-draft" style={lbl}>
                   Draft / Date
                 </label>
                 <input
                   id="exp-draft"
-                  style={input}
+                  style={inp}
                   value={draftDate}
                   onChange={(e) => {
                     setDraftDate(e.target.value)
@@ -220,25 +293,27 @@ export function ExportDialog({ project, document: doc, onClose }: Props) {
                 />
               </div>
             </div>
-            <div style={{ marginBottom: '0.75rem' }}>
-              <label htmlFor="exp-contact" style={label}>
-                Contact (optional)
-              </label>
-              <textarea
-                id="exp-contact"
-                style={{ ...input, minHeight: '3rem', resize: 'vertical' }}
-                value={contact}
-                onChange={(e) => {
-                  setContact(e.target.value)
-                }}
-                placeholder={'email@example.com\n+1 555 0100'}
-              />
-            </div>
+            {format === 'pdf' && (
+              <div style={{ marginBottom: '0.75rem' }}>
+                <label htmlFor="exp-contact" style={lbl}>
+                  Contact (optional)
+                </label>
+                <textarea
+                  id="exp-contact"
+                  style={{ ...inp, minHeight: '3rem', resize: 'vertical' }}
+                  value={contact}
+                  onChange={(e) => {
+                    setContact(e.target.value)
+                  }}
+                  placeholder={'email@example.com'}
+                />
+              </div>
+            )}
             <div style={{ marginBottom: '1rem' }}>
-              <label style={label}>Output</label>
+              <label style={lbl}>Output</label>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
                 <input
-                  style={{ ...input, flex: 1 }}
+                  style={{ ...inp, flex: 1 }}
                   value={outputPath}
                   onChange={(e) => {
                     setOutputPath(e.target.value)
@@ -256,7 +331,6 @@ export function ExportDialog({ project, document: doc, onClose }: Props) {
                 </button>
               </div>
             </div>
-
             {error != null && (
               <p
                 role="alert"
@@ -269,7 +343,6 @@ export function ExportDialog({ project, document: doc, onClose }: Props) {
                 {error}
               </p>
             )}
-
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
               <button type="button" onClick={onClose} style={btn}>
                 Cancel
@@ -286,7 +359,9 @@ export function ExportDialog({ project, document: doc, onClose }: Props) {
                   cursor: exporting ? 'not-allowed' : 'pointer',
                 }}
               >
-                {exporting ? 'Exporting…' : 'Export PDF'}
+                {exporting
+                  ? 'Exporting…'
+                  : `Export ${formats.find((f) => f.id === format)?.label ?? ''}`}
               </button>
             </div>
           </form>

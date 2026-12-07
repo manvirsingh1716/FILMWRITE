@@ -63,16 +63,18 @@ export function useDocumentStats(editor: Editor | null): DocumentStats {
             const result = await countPages({
               content_json: JSON.stringify(editor.getJSON()),
             })
-            if (state.disposed) return
-            setStats((s) => ({
-              ...s,
-              pages: Math.max(1, result.pages),
-              exact: true,
-              approxRuntimeMin: Math.max(1, result.pages),
-            }))
+            if (!state.disposed) {
+              setStats((s) => ({
+                ...s,
+                pages: Math.max(1, result.pages),
+                exact: true,
+                approxRuntimeMin: Math.max(1, result.pages),
+              }))
+            }
           } catch {
-            if (state.disposed) return
-            setStats((s) => ({ ...s, exact: false }))
+            if (!state.disposed) {
+              setStats((s) => ({ ...s, exact: false }))
+            }
           }
         })()
       }, 1000)
