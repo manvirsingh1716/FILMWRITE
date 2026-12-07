@@ -317,53 +317,53 @@ body {
 }
 
 /* Scene heading */
-.screenplay-editor [data-type="scene_heading"] {
+.screenplay-editor [data-type='scene_heading'] {
   text-transform: uppercase;
   margin: 1em 0 0;
   font-weight: 700;
 }
 
 /* Action */
-.screenplay-editor [data-type="action"] {
+.screenplay-editor [data-type='action'] {
   margin: 0.5em 0 0;
 }
 
 /* Character cue */
-.screenplay-editor [data-type="character"] {
+.screenplay-editor [data-type='character'] {
   text-transform: uppercase;
   margin: 1em 0 0;
   margin-left: 2.1in;
 }
 
 /* Dialogue */
-.screenplay-editor [data-type="dialogue"] {
+.screenplay-editor [data-type='dialogue'] {
   margin: 0;
   margin-left: 1.5in;
   margin-right: 1.5in;
 }
 
 /* Parenthetical */
-.screenplay-editor [data-type="parenthetical"] {
+.screenplay-editor [data-type='parenthetical'] {
   margin: 0;
   margin-left: 1.8in;
   margin-right: 2in;
 }
 
 /* Transition */
-.screenplay-editor [data-type="transition"] {
+.screenplay-editor [data-type='transition'] {
   text-transform: uppercase;
   text-align: right;
   margin: 1em 0 0;
 }
 
 /* Shot */
-.screenplay-editor [data-type="shot"] {
+.screenplay-editor [data-type='shot'] {
   text-transform: uppercase;
   margin: 1em 0 0;
 }
 
 /* Section heading */
-.screenplay-editor [data-type="section_heading"] {
+.screenplay-editor [data-type='section_heading'] {
   font-weight: 700;
   margin: 1.5em 0 0.5em;
 }

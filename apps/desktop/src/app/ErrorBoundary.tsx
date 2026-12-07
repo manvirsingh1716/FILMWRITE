@@ -35,9 +35,7 @@ export class ErrorBoundary extends Component<Props, State> {
           }}
         >
           <h2 style={{ color: '#1c1917', marginBottom: '1rem' }}>Something crashed</h2>
-          <div style={{ marginBottom: '1rem', fontWeight: 'bold' }}>
-            {this.state.error.message}
-          </div>
+          <div style={{ marginBottom: '1rem', fontWeight: 'bold' }}>{this.state.error.message}</div>
           <div style={{ color: '#57534e' }}>{this.state.error.stack}</div>
         </div>
       )

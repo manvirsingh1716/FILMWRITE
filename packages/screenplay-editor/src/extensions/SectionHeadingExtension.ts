@@ -34,14 +34,20 @@ export const SectionHeadingExtension = Node.create({
   renderHTML({ HTMLAttributes }) {
     return [
       'div',
-      mergeAttributes(HTMLAttributes, { 'data-type': 'section_heading', class: 'screenplay-section-heading' }),
+      mergeAttributes(HTMLAttributes, {
+        'data-type': 'section_heading',
+        class: 'screenplay-section-heading',
+      }),
       0,
     ]
   },
 
   addCommands() {
     return {
-      setSectionHeading: (attrs) => ({ commands }) => commands.setNode(this.name, attrs),
+      setSectionHeading:
+        (attrs) =>
+        ({ commands }) =>
+          commands.setNode(this.name, attrs),
     }
   },
 

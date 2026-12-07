@@ -11,7 +11,9 @@ export function AutocompletePopup({ editor }: { editor: Editor }) {
   const [, setTick] = useState(0)
 
   useEffect(() => {
-    const r = () => { setTick((t) => t + 1); }
+    const r = () => {
+      setTick((t) => t + 1)
+    }
     editor.on('transaction', r)
     return () => {
       editor.off('transaction', r)
@@ -45,8 +47,7 @@ export function AutocompletePopup({ editor }: { editor: Editor }) {
             : 'Time'}
       </div>
       {items.map((item, i) => {
-        const label =
-          typeof item === 'string' ? item : (item).label
+        const label = typeof item === 'string' ? item : item.label
         return (
           <div
             key={`${label}-${String(i)}`}

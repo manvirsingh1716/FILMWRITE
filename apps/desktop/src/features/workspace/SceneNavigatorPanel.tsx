@@ -29,12 +29,20 @@ export function SceneNavigatorPanel() {
     const e = getActiveEditor() ?? editor
     if (e == null) return
     // Place cursor at the start of the scene heading's content
-    e.chain().focus().setTextSelection(pos + 1).scrollIntoView().run()
+    e.chain()
+      .focus()
+      .setTextSelection(pos + 1)
+      .scrollIntoView()
+      .run()
     setActiveSceneId(sceneId)
   }
 
   return (
-    <div style={{ padding: '0.375rem 0.5rem', overflowY: 'auto' }} role="listbox" aria-label="Scenes">
+    <div
+      style={{ padding: '0.375rem 0.5rem', overflowY: 'auto' }}
+      role="listbox"
+      aria-label="Scenes"
+    >
       {scenes.map((scene) => (
         <div
           key={scene.sceneId}

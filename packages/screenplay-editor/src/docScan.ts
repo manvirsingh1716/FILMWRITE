@@ -84,7 +84,10 @@ export function extractCharacters(doc: ProseMirrorNode): CharacterInfo[] {
 export function stripCharacterExtension(raw: string): string {
   let result = raw.trim()
   for (const ext of CHAR_EXTENSIONS) {
-    if (result.toUpperCase().endsWith(' ' + ext) || result.toUpperCase().endsWith('(' + ext + ')')) {
+    if (
+      result.toUpperCase().endsWith(' ' + ext) ||
+      result.toUpperCase().endsWith('(' + ext + ')')
+    ) {
       result = result.slice(0, result.length - ext.length - 1).trim()
       result = result.replace(/\s*\($/, '').trim()
     }

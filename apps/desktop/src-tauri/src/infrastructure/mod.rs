@@ -5,4 +5,5 @@
 
 pub mod app_db;
 pub mod fs;
+pub mod pdf;
 pub mod project_db;

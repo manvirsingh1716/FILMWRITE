@@ -61,6 +61,9 @@ pub fn run() {
             commands::document::delete_document,
             commands::document::save_document,
             commands::document::load_document,
+            commands::export::export_pdf,
+            commands::export::count_pages,
+            commands::export::preview_pages,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -41,9 +41,7 @@ interface AutocompleteMeta {
 
 // ─── Plugin key (exported so React popups can read plugin state) ─────────────
 
-export const autocompletePluginKey = new PluginKey<AutocompleteState>(
-  'framewrightAutocomplete',
-)
+export const autocompletePluginKey = new PluginKey<AutocompleteState>('framewrightAutocomplete')
 
 /** Read the current autocomplete state from an EditorState. */
 export function getAutocompleteState(state: EditorState): AutocompleteState {
@@ -58,10 +56,7 @@ function textBeforeCaret(tr: Transaction): string {
   return $from.parent.textBetween(0, $from.parentOffset, '\n', ' ')
 }
 
-function computeState(
-  tr: Transaction,
-  options: AutocompleteOptions,
-): AutocompleteState {
+function computeState(tr: Transaction, options: AutocompleteOptions): AutocompleteState {
   const sel = tr.selection
   if (!sel.empty) return INACTIVE_STATE
 
@@ -184,9 +179,7 @@ export const AutocompleteExtension = Extension.create<AutocompleteOptions>({
           },
 
           apply(tr, prev): AutocompleteState {
-            const meta = tr.getMeta(autocompletePluginKey) as
-              | AutocompleteMeta
-              | undefined
+            const meta = tr.getMeta(autocompletePluginKey) as AutocompleteMeta | undefined
 
             if (meta?.forceInactive) return INACTIVE_STATE
 

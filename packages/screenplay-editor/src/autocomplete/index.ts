@@ -4,7 +4,4 @@ export {
   autocompletePluginKey,
   getAutocompleteState,
 } from './AutocompleteExtension.js'
-export type {
-  AutocompleteOptions,
-  AutocompleteState,
-} from './AutocompleteExtension.js'
+export type { AutocompleteOptions, AutocompleteState } from './AutocompleteExtension.js'

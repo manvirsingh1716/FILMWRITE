@@ -30,7 +30,9 @@ export function FindReplaceBar() {
     const t = setTimeout(() => {
       setMatchInfo(query.length > 0 ? 'searching…' : '')
     }, 0)
-    return () => { clearTimeout(t); }
+    return () => {
+      clearTimeout(t)
+    }
   }, [query, queryVersion])
 
   // Listen for match updates
@@ -132,13 +134,17 @@ export function FindReplaceBar() {
 
       {findReplaceMode === 'replace' && (
         <>
-          <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginLeft: '0.5rem' }}>
+          <span
+            style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginLeft: '0.5rem' }}
+          >
             Replace
           </span>
           <input
             type="text"
             value={replacement}
-            onChange={(e) => { setReplacement(e.target.value); }}
+            onChange={(e) => {
+              setReplacement(e.target.value)
+            }}
             placeholder="Replacement…"
             style={inputStyle}
             aria-label="Replacement text"

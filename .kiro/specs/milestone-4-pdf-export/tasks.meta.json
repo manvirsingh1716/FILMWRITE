@@ -1,0 +1,251 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `src-tauri/src/infrastructure/pdf/` module with `mod.rs` re-exports and empty submodule files (parse, geometry, layout, paginate, title_page, render)": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902248
+      },
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637916279
+      },
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796638093668
+      }
+    ],
+    "1.2 Implement `geometry.rs` with `PageGeometry` constants (612×792 pt, margins, 7.2 pt char width, 55 lines, page-number coordinates) and the per-element X/column-width table accessor": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902308
+      },
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796638106013
+      }
+    ],
+    "1.3 Copy Courier Prime TTFs (Regular, Bold, Italic, BoldItalic) plus `OFL.txt` from `apps/desktop/public/fonts/` to `src-tauri/resources/fonts/` and add a build-script byte-identity check against the public copies": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902361
+      },
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796638106104
+      }
+    ],
+    "2.1 Implement `parse.rs`: `parse_screenplay(&str) -> Result<LayoutDoc, AppError>`, `ElementType`, `Span`, `FontVariant` (mark mapping bold/italic), `character_name` capture, `section_heading` filtering, defensive unknown-node warnings": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902414
+      },
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796638106256
+      }
+    ],
+    "2.2 Unit tests for parse: valid document, malformed JSON (AppError::Validation with node path), unknown node types warn, section_heading dropped silently, mark combinations map to all four FontVariants": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902463
+      },
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796639093780
+      }
+    ],
+    "3.1 Implement `layout.rs`: `wrap_element` (greedy styled-span wrap, space-boundary tokens, hyphen-break overflow with warning), `build`/`build_stream` with blank-line spacing rules, dialogue-composite grouping via `block_id`, transition right-alignment, render-time uppercasing, `LayoutLine`/`LineKind` emission": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902514
+      },
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796638423559
+      },
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796638750576
+      }
+    ],
+    "3.2 Unit tests: 60-char action wraps at exactly 60; dialogue at 35; single over-long word hyphen-breaks with warning; line concatenation equals input text; first element has no leading blank; composite spacing 0-blank rules": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902571
+      },
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796639123759
+      }
+    ],
+    "4.1 Implement `paginate.rs`: 55-line page filling, `min_follow_lines`, `start_keep`, unsplittable blocks (scene heading/shot/transition), dialogue composite splitting with `(MORE)`/`NAME (CONT'D)`, action widow control, page-start blank dropping, `assign_page_numbers` (page 1 unnumbered, `\"{n}.\"` for n ≥ 2), `PaginationResult`": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902628
+      }
+    ],
+    "4.2 Golden unit tests: heading at line 54 moves to next page (leading blank dropped); character cue near bottom moves; dialogue split at line 53 inserts `(MORE)` + `(CONT'D)` with ≥2 lines each side; exact 55-line fill; no page starts with blank; determinism (same stream → identical pages); adversarial 100-line dialogue and 200-line action terminate": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902681
+      }
+    ],
+    "5.1 Implement `title_page.rs`: `render(&TitlePageData, &PageGeometry) -> Option<Page>` with centered uppercase underlined title (wraps at 60 chars, baselines shift), \"Written by\"/author block 2 lines below last title line, bottom-anchored contact (left, x=108) and draft/date (right, x=540) band; `None` when all fields empty; `number: 0`, unnumbered": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902737
+      },
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796639123902
+      }
+    ],
+    "5.2 Unit tests: all-empty fields → `None`; long title wrapping pushes baselines; each optional field renders only when non-empty; baseline arithmetic": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902785
+      }
+    ],
+    "6.1 Add `printpdf = \"0.7\"` and dev-dependency `lopdf = \"0.35\"` to `src-tauri/Cargo.toml`; embed fonts via `include_bytes!`": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902829
+      }
+    ],
+    "6.2 Implement `render.rs`: `render(pages, title, geom) -> Result<Vec<u8>, AppError>` — bottom-left origin conversion (`y_pdf = paper_h - y_from_top`), per-span x offsets (chars-before × 7.2), 12 pt Courier, page numbers, 0.5 pt underline for the title, geometry-only placement (no layout logic)": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902870
+      }
+    ],
+    "6.3 Integration test: parse→paginate→render emits bytes starting with `%PDF`; `lopdf` asserts page count equals screenplay pages + title page when present; empty document yields a single blank page": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902917
+      }
+    ],
+    "7.1 Create `commands/export.rs`: `export_pdf` (orchestrating parse→layout→paginate→render, temp file `{path}.tmp-{uuid}` + fsync + rename, Drop-guard cleanup on failure, `update_document_page_count`, `durationMs`), plus `count_pages` and `preview_pages` sharing the pure pipeline (preview returns `PlacedLine`s + geometry constants)": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637902966
+      }
+    ],
+    "7.2 Integration tests (tempdir): successful export writes valid PDF; injected write failure leaves no `.tmp-*` residue and original file untouched; unwritable path maps to `AppError::Io`": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637903019
+      }
+    ],
+    "8.1 Generate synthetic fixtures in `tests/fixtures/`: short script; 120-page script; long dialogue crossing a page boundary; cue near page bottom; parenthetical near boundary; long action; many headings; Unicode/typographic punctuation; empty title-page fields — each with expected page count and expected `(MORE)` positions; tests assert both": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637903076
+      }
+    ],
+    "9. Checkpoint — backend pipeline complete": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637903131
+      }
+    ],
+    "10.1 Add `shared-contracts` schemas/TS types: `TitlePageData`, `ExportPdfRequest/Result`, `CountPagesRequest/Result`, `PreviewPagesResult` (pages of placed lines + geometry constants), with Zod validation": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637903189
+      }
+    ],
+    "10.2 Extend `lib/tauri.ts` with typed wrappers `exportPdf`, `countPages`, `previewPages` invoking the new commands": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637903245
+      }
+    ],
+    "11.1 Implement `ExportDialog.tsx`: `TitlePageData` form (title, written-by, author, contact, draft-date), pre-fill from project/document metadata, native save dialog via `tauri-plugin-dialog` `save()` with `.pdf` filter, `exportPdf` call, success toast (page count + path), error surface of `AppError` message, dismissible warnings list, accessible modal (labelled fields, keyboard reachable, focus trap per docs/08)": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637903275
+      }
+    ],
+    "11.2 Wire \"Export PDF\" entry into `WorkspaceTopBar.tsx` opening the dialog": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637903302
+      }
+    ],
+    "12.1 Implement `PrintPreviewPanel.tsx`: read-only paginated rendering of `preview_pages` output (absolute-positioned spans at xPt/yPt, Courier Prime via `document.fonts`, page numbers), CSS-transform zoom that never alters geometry values, opened from WorkspaceTopBar": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637903331
+      }
+    ],
+    "13.1 Update `useDocumentStats.ts`: debounced (1000 ms) `countPages` after editor transactions replacing `words / 200`; on IPC failure fall back to the estimate with a visible \"≈\"": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637903367
+      }
+    ],
+    "14. Final checkpoint — all tests pass": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796637903407
+      }
+    ],
+    "1. Set up PDF module structure, geometry, and font resources": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796638106196
+      }
+    ],
+    "2. Parse ScreenplayDocument JSON into LayoutDoc": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796639093817
+      }
+    ],
+    "3. Layout engine: wrapping and stream assembly": [
+      {
+        "executionId": "093e0d66-3c97-44c0-960f-4610c7c34b3c",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796639123829
+      }
+    ]
+  }
+}

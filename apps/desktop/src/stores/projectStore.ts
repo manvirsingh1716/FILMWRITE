@@ -37,15 +37,18 @@ export const useProjectStore = create<ProjectState>()((set) => ({
   findReplaceMode: 'find',
   activeSceneId: null,
 
-  openProject: (project) => { set({
+  openProject: (project) => {
+    set({
       activeProject: project,
       activeDocument: null,
       view: 'workspace',
       findReplaceVisible: false,
       focusMode: false,
-    }); },
+    })
+  },
 
-  closeProject: () => { set({
+  closeProject: () => {
+    set({
       activeProject: null,
       activeDocument: null,
       view: 'library',
@@ -54,15 +57,30 @@ export const useProjectStore = create<ProjectState>()((set) => ({
       findReplaceVisible: false,
       focusMode: false,
       activeSceneId: null,
-    }); },
+    })
+  },
 
-  setActiveDocument: (doc) => { set({ activeDocument: doc, findReplaceVisible: false, activeSceneId: null }); },
+  setActiveDocument: (doc) => {
+    set({ activeDocument: doc, findReplaceVisible: false, activeSceneId: null })
+  },
 
-  setSaveStatus: (status, error) => { set({ saveStatus: status, saveError: error ?? null }); },
+  setSaveStatus: (status, error) => {
+    set({ saveStatus: status, saveError: error ?? null })
+  },
 
-  toggleFocusMode: () => { set((s) => ({ focusMode: !s.focusMode })); },
-  setFocusMode: (on) => { set({ focusMode: on }); },
-  setFindReplaceVisible: (v) => { set({ findReplaceVisible: v }); },
-  setFindReplaceMode: (m) => { set({ findReplaceMode: m }); },
-  setActiveSceneId: (id) => { set({ activeSceneId: id }); },
+  toggleFocusMode: () => {
+    set((s) => ({ focusMode: !s.focusMode }))
+  },
+  setFocusMode: (on) => {
+    set({ focusMode: on })
+  },
+  setFindReplaceVisible: (v) => {
+    set({ findReplaceVisible: v })
+  },
+  setFindReplaceMode: (m) => {
+    set({ findReplaceMode: m })
+  },
+  setActiveSceneId: (id) => {
+    set({ activeSceneId: id })
+  },
 }))

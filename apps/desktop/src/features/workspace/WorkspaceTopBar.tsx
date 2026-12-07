@@ -1,7 +1,14 @@
+import { useState } from 'react'
 import { useProjectStore } from '@/stores'
 import type { SaveStatus } from '@/stores'
 import type { DocumentMetadata, ProjectMetadata } from '@framewright/shared-contracts'
-import { ElementMenu, useDocumentStats, useEditorInstance } from '@/features/screenplay'
+import {
+  ElementMenu,
+  ExportDialog,
+  PrintPreviewPanel,
+  useDocumentStats,
+  useEditorInstance,
+} from '@/features/screenplay'
 
 interface Props {
   project: ProjectMetadata
@@ -28,10 +35,7 @@ function SaveIndicator({ status, error }: { status: SaveStatus; error: string | 
           : 'transparent'
 
   return (
-    <span
-      aria-live="polite"
-      style={{ fontSize: '0.75rem', color, transition: 'color 200ms' }}
-    >
+    <span aria-live="polite" style={{ fontSize: '0.75rem', color, transition: 'color 200ms' }}>
       {text}
     </span>
   )
@@ -48,16 +52,27 @@ function StatsBadge() {
         whiteSpace: 'nowrap',
         userSelect: 'none',
       }}
-      title={`${String(stats.words)} words · ≈${String(stats.approxPages)} pages · ≈${String(stats.approxRuntimeMin)} min runtime`}
+      title={`${String(stats.words)} words · ${stats.exact ? '' : '≈'}${String(stats.pages)} pages · ≈${String(stats.approxRuntimeMin)} min runtime`}
     >
-      {stats.words} words · ≈{stats.approxRuntimeMin} min
+      {stats.words} words · {stats.exact ? '' : '≈'}
+      {stats.pages}p · ≈{stats.approxRuntimeMin} min
     </span>
   )
 }
 
 export function WorkspaceTopBar({ project, activeDocument }: Props) {
-  const { closeProject, saveStatus, saveError, focusMode, toggleFocusMode, setFindReplaceVisible, setFindReplaceMode } =
-    useProjectStore()
+  const {
+    closeProject,
+    saveStatus,
+    saveError,
+    focusMode,
+    toggleFocusMode,
+    setFindReplaceVisible,
+    setFindReplaceMode,
+    activeProject,
+  } = useProjectStore()
+  const [showExport, setShowExport] = useState(false)
+  const [showPreview, setShowPreview] = useState(false)
 
   const isMac = typeof navigator !== 'undefined' && /mac/i.test(navigator.userAgent)
   const modKey = isMac ? '⌘' : 'Ctrl+'
@@ -94,7 +109,9 @@ export function WorkspaceTopBar({ project, activeDocument }: Props) {
         </button>
       )}
       {!focusMode && (
-        <span style={{ fontWeight: 600, color: 'var(--color-text-primary)', fontSize: '0.9375rem' }}>
+        <span
+          style={{ fontWeight: 600, color: 'var(--color-text-primary)', fontSize: '0.9375rem' }}
+        >
           {project.name}
         </span>
       )}
@@ -108,7 +125,10 @@ export function WorkspaceTopBar({ project, activeDocument }: Props) {
       )}
 
       {activeDocument != null && (
-        <div className="topbar-secondary" style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', marginLeft: '0.75rem' }}>
+        <div
+          className="topbar-secondary"
+          style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', marginLeft: '0.75rem' }}
+        >
           <ElementMenu />
           <button
             onClick={() => {
@@ -146,7 +166,61 @@ export function WorkspaceTopBar({ project, activeDocument }: Props) {
           >
             {focusMode ? '⤢ Exit Focus' : 'Focus'}
           </button>
+          <button
+            onClick={() => {
+              setShowPreview(true)
+            }}
+            style={{
+              padding: '0.25rem 0.625rem',
+              fontSize: '0.75rem',
+              border: '1px solid var(--color-border-default)',
+              borderRadius: 'var(--radius-md)',
+              background: 'transparent',
+              color: 'var(--color-text-secondary)',
+              cursor: 'pointer',
+            }}
+            title="Print preview"
+            aria-label="Print preview"
+          >
+            Preview
+          </button>
+          <button
+            onClick={() => {
+              setShowExport(true)
+            }}
+            style={{
+              padding: '0.25rem 0.75rem',
+              fontSize: '0.75rem',
+              border: 'none',
+              borderRadius: 'var(--radius-md)',
+              background: 'var(--color-accent)',
+              color: 'var(--color-text-on-accent)',
+              cursor: 'pointer',
+              fontWeight: 600,
+            }}
+            title="Export as PDF"
+            aria-label="Export as PDF"
+          >
+            Export PDF
+          </button>
         </div>
+      )}
+
+      {showExport && activeProject != null && activeDocument != null && (
+        <ExportDialog
+          project={activeProject}
+          document={activeDocument}
+          onClose={() => {
+            setShowExport(false)
+          }}
+        />
+      )}
+      {showPreview && (
+        <PrintPreviewPanel
+          onClose={() => {
+            setShowPreview(false)
+          }}
+        />
       )}
 
       <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>

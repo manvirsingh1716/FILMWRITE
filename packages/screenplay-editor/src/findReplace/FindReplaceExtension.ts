@@ -54,7 +54,8 @@ function buildDecorations(state: EditorState, pluginState: FindReplacePluginStat
   pluginState.matches.forEach((m: FindMatch, i: number) => {
     decos.push(
       Decoration.inline(m.from, m.to, {
-        class: i === pluginState.activeIndex ? 'fr-find-match fr-find-match-active' : 'fr-find-match',
+        class:
+          i === pluginState.activeIndex ? 'fr-find-match fr-find-match-active' : 'fr-find-match',
       }),
     )
   })
@@ -81,33 +82,57 @@ export const FindReplaceExtension = Extension.create({
     return {
       setFindQuery:
         (query: string) =>
-        ({ tr, dispatch }: { tr: Transaction; dispatch: ((args: unknown) => void) | undefined }) => {
+        ({
+          tr,
+          dispatch,
+        }: {
+          tr: Transaction
+          dispatch: ((args: unknown) => void) | undefined
+        }) => {
           if (dispatch != null) {
-            tr.setMeta(findReplacePluginKey, { type: 'query', value: query } as FindReplaceMeta)
+            tr.setMeta(findReplacePluginKey, { type: 'query', value: query })
           }
           return true
         },
       findNext:
         () =>
-        ({ tr, dispatch }: { tr: Transaction; dispatch: ((args: unknown) => void) | undefined }) => {
+        ({
+          tr,
+          dispatch,
+        }: {
+          tr: Transaction
+          dispatch: ((args: unknown) => void) | undefined
+        }) => {
           if (dispatch != null) {
-            tr.setMeta(findReplacePluginKey, { type: 'next' } as FindReplaceMeta)
+            tr.setMeta(findReplacePluginKey, { type: 'next' })
           }
           return true
         },
       findPrev:
         () =>
-        ({ tr, dispatch }: { tr: Transaction; dispatch: ((args: unknown) => void) | undefined }) => {
+        ({
+          tr,
+          dispatch,
+        }: {
+          tr: Transaction
+          dispatch: ((args: unknown) => void) | undefined
+        }) => {
           if (dispatch != null) {
-            tr.setMeta(findReplacePluginKey, { type: 'prev' } as FindReplaceMeta)
+            tr.setMeta(findReplacePluginKey, { type: 'prev' })
           }
           return true
         },
       clearFind:
         () =>
-        ({ tr, dispatch }: { tr: Transaction; dispatch: ((args: unknown) => void) | undefined }) => {
+        ({
+          tr,
+          dispatch,
+        }: {
+          tr: Transaction
+          dispatch: ((args: unknown) => void) | undefined
+        }) => {
           if (dispatch != null) {
-            tr.setMeta(findReplacePluginKey, { type: 'clear' } as FindReplaceMeta)
+            tr.setMeta(findReplacePluginKey, { type: 'clear' })
           }
           return true
         },
@@ -128,7 +153,7 @@ export const FindReplaceExtension = Extension.create({
           if (match == null) return false
           if (dispatch != null) {
             tr.insertText(replacement, match.from, match.to)
-            tr.setMeta(findReplacePluginKey, { type: 'refresh' } as FindReplaceMeta)
+            tr.setMeta(findReplacePluginKey, { type: 'refresh' })
           }
           return true
         },
@@ -150,7 +175,7 @@ export const FindReplaceExtension = Extension.create({
               const m = pluginState.matches[i]
               if (m != null) tr.insertText(replacement, m.from, m.to)
             }
-            tr.setMeta(findReplacePluginKey, { type: 'refresh' } as FindReplaceMeta)
+            tr.setMeta(findReplacePluginKey, { type: 'refresh' })
           }
           return true
         },

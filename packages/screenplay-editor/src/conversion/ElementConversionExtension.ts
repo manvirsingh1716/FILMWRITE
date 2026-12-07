@@ -57,8 +57,8 @@ export const ElementConversionExtension = Extension.create({
     // Primary: Alt+1..8 (some Linux window managers also use these).
     // Fallback: Mod-Shift+1..8 (Cmd/Ctrl+Shift+N), unambiguous everywhere.
     ELEMENT_BY_NUMBER.forEach((element, i) => {
-      shortcuts[`Alt-${i + 1}`] = () => editor.commands.convertBlockTo(element)
-      shortcuts[`Mod-Shift-${i + 1}`] = () => editor.commands.convertBlockTo(element)
+      shortcuts[`Alt-${String(i + 1)}`] = () => editor.commands.convertBlockTo(element)
+      shortcuts[`Mod-Shift-${String(i + 1)}`] = () => editor.commands.convertBlockTo(element)
     })
 
     return shortcuts

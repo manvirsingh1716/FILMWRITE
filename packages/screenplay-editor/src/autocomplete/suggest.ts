@@ -8,13 +8,7 @@ export interface CharacterSuggestion {
   base: string
 }
 
-const SUGGESTION_EXTENSIONS = [
-  '(V.O.)',
-  '(O.S.)',
-  "(CONT'D)",
-  '(O.C.)',
-  "(V.O.) (CONT'D)",
-]
+const SUGGESTION_EXTENSIONS = ['(V.O.)', '(O.S.)', "(CONT'D)", '(O.C.)', "(V.O.) (CONT'D)"]
 
 /**
  * Given the current typed query in a character node and the list of known
@@ -60,25 +54,14 @@ export function filterCharacterSuggestions(
 }
 
 /** Scene heading location suggestions filtered by query */
-export function filterLocationSuggestions(
-  query: string,
-  knownLocations: string[],
-): string[] {
+export function filterLocationSuggestions(query: string, knownLocations: string[]): string[] {
   const q = query.trim()
   if (q.length === 0) return knownLocations.slice(0, 8)
   const lower = q.toLowerCase()
   return knownLocations.filter((loc) => loc.toLowerCase().includes(lower)).slice(0, 8)
 }
 
-export const TIMES_OF_DAY = [
-  'DAY',
-  'NIGHT',
-  'DUSK',
-  'DAWN',
-  'CONTINUOUS',
-  'LATER',
-  'MOMENTS LATER',
-]
+export const TIMES_OF_DAY = ['DAY', 'NIGHT', 'DUSK', 'DAWN', 'CONTINUOUS', 'LATER', 'MOMENTS LATER']
 
 export function filterTimeOfDaySuggestions(query: string): string[] {
   const q = query.trim().toUpperCase()

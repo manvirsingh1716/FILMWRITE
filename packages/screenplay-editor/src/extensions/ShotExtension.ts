@@ -35,7 +35,10 @@ export const ShotExtension = Node.create({
 
   addCommands() {
     return {
-      setShot: () => ({ commands }) => commands.setNode(this.name),
+      setShot:
+        () =>
+        ({ commands }) =>
+          commands.setNode(this.name),
     }
   },
 

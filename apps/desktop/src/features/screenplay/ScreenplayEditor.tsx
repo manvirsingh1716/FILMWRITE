@@ -87,7 +87,9 @@ export function ScreenplayEditor({ projectId: _projectId, docId, initialContent,
         await onSave(contentJson, wc)
         pendingContentRef.current = null
         setSaveStatus('saved')
-        setTimeout(() => { setSaveStatus('idle') }, 3000)
+        setTimeout(() => {
+          setSaveStatus('idle')
+        }, 3000)
       } catch (err) {
         setSaveStatus('error', err instanceof Error ? err.message : String(err))
       } finally {
@@ -152,7 +154,7 @@ export function ScreenplayEditor({ projectId: _projectId, docId, initialContent,
     editorRef.current = editor
     registerActiveEditor(editor)
     // Force a re-render so EditorContent gets the editor instance
-    forceUpdate(n => n + 1)
+    forceUpdate((n) => n + 1)
 
     return () => {
       if (saveTimerRef.current != null) clearTimeout(saveTimerRef.current)
@@ -162,8 +164,8 @@ export function ScreenplayEditor({ projectId: _projectId, docId, initialContent,
       editorRef.current = null
       registerActiveEditor(null)
     }
-  // Create a fresh editor when the document changes
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Create a fresh editor when the document changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [docId])
 
   const editor = editorRef.current
@@ -182,7 +184,9 @@ export function ScreenplayEditor({ projectId: _projectId, docId, initialContent,
         ref={containerRef}
         className="screenplay-editor"
         style={{ width: '100%' }}
-        onClick={() => { editor.commands.focus() }}
+        onClick={() => {
+          editor.commands.focus()
+        }}
       >
         <EditorContent editor={editor} />
       </div>

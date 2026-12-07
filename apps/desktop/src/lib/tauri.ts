@@ -35,6 +35,15 @@ import {
   type LoadDocumentRequest,
   type DocumentContent,
   DocumentContentSchema,
+  type ExportPdfRequest,
+  type ExportPdfResult,
+  type CountPagesRequest,
+  type CountPagesResult,
+  type PreviewPagesRequest,
+  type PreviewPagesResult,
+  ExportPdfResultSchema,
+  CountPagesResultSchema,
+  PreviewPagesResultSchema,
 } from '@framewright/shared-contracts'
 
 /**
@@ -177,4 +186,21 @@ export async function saveDocument(request: SaveDocumentRequest): Promise<void> 
 export async function loadDocument(request: LoadDocumentRequest): Promise<DocumentContent> {
   const raw = await invoke<unknown>('load_document', { request })
   return DocumentContentSchema.parse(raw)
+}
+
+// ─── PDF export ──────────────────────────────────────────────────────────────
+
+export async function exportPdf(request: ExportPdfRequest): Promise<ExportPdfResult> {
+  const raw = await invoke<unknown>('export_pdf', { request })
+  return ExportPdfResultSchema.parse(raw)
+}
+
+export async function countPages(request: CountPagesRequest): Promise<CountPagesResult> {
+  const raw = await invoke<unknown>('count_pages', { request })
+  return CountPagesResultSchema.parse(raw)
+}
+
+export async function previewPages(request: PreviewPagesRequest): Promise<PreviewPagesResult> {
+  const raw = await invoke<unknown>('preview_pages', { request })
+  return PreviewPagesResultSchema.parse(raw)
 }

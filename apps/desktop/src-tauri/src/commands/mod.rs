@@ -9,6 +9,7 @@
 //! Command names must match what the frontend calls in `lib/tauri.ts`.
 
 pub mod document;
+pub mod export;
 pub mod project;
 
 use crate::error::AppError;

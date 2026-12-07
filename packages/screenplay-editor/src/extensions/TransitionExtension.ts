@@ -28,14 +28,20 @@ export const TransitionExtension = Node.create({
   renderHTML({ HTMLAttributes }) {
     return [
       'div',
-      mergeAttributes(HTMLAttributes, { 'data-type': 'transition', class: 'screenplay-transition' }),
+      mergeAttributes(HTMLAttributes, {
+        'data-type': 'transition',
+        class: 'screenplay-transition',
+      }),
       0,
     ]
   },
 
   addCommands() {
     return {
-      setTransition: () => ({ commands }) => commands.setNode(this.name),
+      setTransition:
+        () =>
+        ({ commands }) =>
+          commands.setNode(this.name),
     }
   },
 
