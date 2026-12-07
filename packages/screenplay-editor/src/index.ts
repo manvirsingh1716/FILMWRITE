@@ -1,0 +1,5 @@
+export * from './extensions/index.js'
+export * from './keyboard/index.js'
+export { serializeToScreenplay, deserializeFromScreenplay } from './serializer.js'
+export { SCREENPLAY_SCHEMA_VERSION } from '@framewright/screenplay-model'
+export * from './docScan.js'

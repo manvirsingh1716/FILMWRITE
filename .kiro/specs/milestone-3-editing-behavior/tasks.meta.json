@@ -1,0 +1,224 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `packages/screenplay-editor/src/keyboard/elementTransitions.ts`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631500612
+      },
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631523544
+      },
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796632287666
+      }
+    ],
+    "1.2 Add `@tiptap/extension-hard-break` dependency (pin `^3.0.0`)": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631500675
+      },
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631533904
+      },
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796632297005
+      }
+    ],
+    "2.1 Replace each extension's `addKeyboardShortcuts` body with delegation to `elementTransitions`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631500715
+      },
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796632310448
+      }
+    ],
+    "2.2 Wire HardBreak and Tab focus containment into the editor setup": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631500759
+      }
+    ],
+    "3. Checkpoint - Keyboard behavior suite": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631500810
+      }
+    ],
+    "4.1 Create `packages/screenplay-editor/src/docScan.ts`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631500864
+      },
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796632310503
+      }
+    ],
+    "5.1 Create `packages/screenplay-editor/src/autocomplete/suggest.ts`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631500912
+      }
+    ],
+    "6.1 Create `packages/screenplay-editor/src/autocomplete/AutocompleteExtension.ts`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631500951
+      }
+    ],
+    "7.1 Create `apps/desktop/src/features/screenplay/EditorContext.tsx` and `editorRegistry.ts`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501000
+      }
+    ],
+    "7.2 Wire registry and context into `ScreenplayEditor.tsx`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501047
+      }
+    ],
+    "8.1 Create `packages/screenplay-editor/src/conversion/ElementConversionExtension.ts`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501107
+      }
+    ],
+    "9.1 Create `apps/desktop/src/features/screenplay/AutocompletePopup.tsx` and styles": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501164
+      }
+    ],
+    "9.2 Register new extensions in `ScreenplayEditor.tsx`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501209
+      }
+    ],
+    "10. Checkpoint - Autocomplete and conversion": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501254
+      }
+    ],
+    "11.1 Create `packages/screenplay-editor/src/findReplace/FindReplaceExtension.ts`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501308
+      }
+    ],
+    "12.1 Extend `projectStore.ts` with focus mode and find/replace state": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501368
+      }
+    ],
+    "12.2 Create `apps/desktop/src/features/screenplay/FindReplaceBar.tsx`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501429
+      }
+    ],
+    "13.1 Create `apps/desktop/src/features/screenplay/ElementMenu.tsx` and wire into `WorkspaceTopBar.tsx`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501484
+      }
+    ],
+    "14.1 Extract `SidebarPanel.tsx` from `DocumentListPanel.tsx`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501536
+      }
+    ],
+    "14.2 Create `apps/desktop/src/features/screenplay/useScenes.ts`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501599
+      }
+    ],
+    "14.3 Create `apps/desktop/src/features/workspace/SceneNavigatorPanel.tsx`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501644
+      }
+    ],
+    "15.1 Create `apps/desktop/src/features/screenplay/useDocumentStats.ts` and `StatsBadge` in `WorkspaceTopBar.tsx`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501702
+      }
+    ],
+    "16.1 Implement focus mode layout, shortcut, and styles": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501761
+      }
+    ],
+    "17.1 Write the keyboard-first integration test": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501817
+      }
+    ],
+    "17.2 Final wiring pass across `WorkspaceShell.tsx` and `ScreenplayEditor.tsx`": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501871
+      }
+    ],
+    "18. Final checkpoint - All tests pass": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796631501920
+      }
+    ],
+    "1. Keyboard rule tables and transition helpers": [
+      {
+        "executionId": "6ebc8945-489b-4155-9e09-2a73ee529aa0",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796632297038
+      }
+    ]
+  }
+}

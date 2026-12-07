@@ -1,0 +1,46 @@
+# Node / pnpm
+node_modules/
+.pnpm-store/
+dist/
+.turbo/
+
+# Rust / Cargo
+target/
+*.pdb
+
+# Tauri
+apps/desktop/src-tauri/target/
+apps/desktop/gen/
+
+# SQLite development databases
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+!apps/desktop/src-tauri/sqlx-data.json
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Editor
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build artifacts
+*.AppImage
+*.deb
+*.rpm
+*.dmg
+*.exe
+*.msi

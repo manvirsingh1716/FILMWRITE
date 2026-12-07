@@ -1,0 +1,378 @@
+@import 'tailwindcss';
+
+/* Courier Prime — SIL OFL 1.1 — https://github.com/quoteunquoteapps/CourierPrime */
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/CourierPrime-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/CourierPrime-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/CourierPrime-Italic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/CourierPrime-BoldItalic.ttf') format('truetype');
+}
+
+/* =========================================================
+   FRAMEWRIGHT Design Tokens
+   These CSS variables form the design system foundation.
+   Values will be refined in Milestone 6 visual polish.
+   ========================================================= */
+
+:root {
+  /* --- Surface colors --- */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f5f5f4;
+  --color-bg-tertiary: #e7e5e4;
+  --color-surface-overlay: #ffffff;
+
+  /* --- Screenplay-specific surfaces --- */
+  --color-page-bg: #ffffff;
+  --color-canvas-bg: #d6d3d1;
+
+  /* --- Text colors --- */
+  --color-text-primary: #1c1917;
+  --color-text-secondary: #57534e;
+  --color-text-muted: #a8a29e;
+  --color-text-disabled: #d6d3d1;
+  --color-text-on-accent: #ffffff;
+
+  /* --- Border colors --- */
+  --color-border-default: #e7e5e4;
+  --color-border-strong: #d6d3d1;
+  --color-border-focus: #3b82f6;
+
+  /* --- Accent colors --- */
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e40af;
+  --color-accent-subtle: #dbeafe;
+
+  /* --- Semantic status colors --- */
+  --color-success: #16a34a;
+  --color-success-bg: #dcfce7;
+  --color-warning: #ca8a04;
+  --color-warning-bg: #fef9c3;
+  --color-error: #dc2626;
+  --color-error-bg: #fee2e2;
+  --color-info: #2563eb;
+  --color-info-bg: #dbeafe;
+
+  /* --- Save status colors (screenplay-specific) --- */
+  --color-save-saved: var(--color-success);
+  --color-save-saving: var(--color-warning);
+  --color-save-error: var(--color-error);
+  --color-save-unsaved: var(--color-text-muted);
+
+  /* --- Spacing scale (rem-based) --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* --- Typography scale --- */
+  --font-family-mono: 'Courier Prime', 'Courier New', Courier, monospace;
+  --font-family-ui: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+
+  /* --- Screenplay page typography (physical units match PDF renderer) --- */
+  --screenplay-font-size: 12pt;
+  --screenplay-line-height: 1;
+
+  /* --- Radius --- */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-full: 9999px;
+
+  /* --- Motion --- */
+  --duration-fast: 100ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* --- Elevation (shadows) --- */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-page: 0 2px 8px 0 rgb(0 0 0 / 0.15);
+}
+
+/* Dark theme */
+.dark {
+  /* --- Surface colors --- */
+  --color-bg-primary: #1c1917;
+  --color-bg-secondary: #292524;
+  --color-bg-tertiary: #3f3a37;
+  --color-surface-overlay: #292524;
+
+  /* --- Screenplay-specific surfaces --- */
+  --color-page-bg: #fafaf9;
+  --color-canvas-bg: #0c0a09;
+
+  /* --- Text colors --- */
+  --color-text-primary: #fafaf9;
+  --color-text-secondary: #d6d3d1;
+  --color-text-muted: #78716c;
+  --color-text-disabled: #57534e;
+  --color-text-on-accent: #ffffff;
+
+  /* --- Border colors --- */
+  --color-border-default: #3f3a37;
+  --color-border-strong: #57534e;
+  --color-border-focus: #60a5fa;
+
+  /* --- Accent colors --- */
+  --color-accent: #3b82f6;
+  --color-accent-hover: #2563eb;
+  --color-accent-subtle: #1e3a5f;
+
+  /* --- Semantic status colors (adjusted for dark) --- */
+  --color-success: #4ade80;
+  --color-success-bg: #14532d;
+  --color-warning: #fbbf24;
+  --color-warning-bg: #451a03;
+  --color-error: #f87171;
+  --color-error-bg: #450a0a;
+  --color-info: #60a5fa;
+  --color-info-bg: #1e3a5f;
+}
+
+/* =========================================================
+   Base styles
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  /* Prevent text selection on UI chrome (not the editor) */
+  user-select: none;
+}
+
+/* Re-enable text selection inside the editor */
+.screenplay-editor {
+  user-select: text;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+/* App shell */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+/* =========================================================
+   Screenplay element styles
+   ========================================================= */
+
+.screenplay-editor .tiptap {
+  outline: none;
+  font-family: var(--font-family-mono);
+  font-size: var(--screenplay-font-size);
+  line-height: 1;
+  color: var(--color-text-primary);
+}
+
+/* Scene heading */
+.screenplay-scene-heading {
+  text-transform: uppercase;
+  margin: 1em 0 0;
+  font-weight: 400;
+}
+
+/* Action */
+.screenplay-action {
+  margin: 1em 0 0;
+}
+
+/* Character cue — centered at screenplay convention (~2.5in from left) */
+.screenplay-character {
+  text-transform: uppercase;
+  margin: 1em 0 0;
+  margin-left: 2.1in;
+}
+
+/* Dialogue */
+.screenplay-dialogue {
+  margin: 0;
+  margin-left: 1.5in;
+  margin-right: 1.5in;
+}
+
+/* Parenthetical */
+.screenplay-parenthetical {
+  margin: 0;
+  margin-left: 1.8in;
+  margin-right: 2in;
+}
+
+/* Transition — right aligned */
+.screenplay-transition {
+  text-transform: uppercase;
+  text-align: right;
+  margin: 1em 0 0;
+}
+
+/* Shot */
+.screenplay-shot {
+  text-transform: uppercase;
+  margin: 1em 0 0;
+}
+
+/* Section heading (outline use only) */
+.screenplay-section-heading {
+  font-weight: 700;
+  margin: 1.5em 0 0.5em;
+}
+
+/* =========================================================
+   Tiptap editor layout fixes
+   ========================================================= */
+
+/* Make the tiptap div fill its container and be visible */
+.screenplay-editor {
+  width: 100%;
+}
+
+.screenplay-editor .tiptap {
+  outline: none;
+  min-height: 60vh;
+  cursor: text;
+  font-family: var(--font-family-mono);
+  font-size: 12pt;
+  line-height: 1.2;
+  color: #1c1917;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Make sure each element block is visible */
+.screenplay-editor .tiptap > * {
+  display: block;
+  min-height: 1.2em;
+}
+
+/* Scene heading */
+.screenplay-editor [data-type="scene_heading"] {
+  text-transform: uppercase;
+  margin: 1em 0 0;
+  font-weight: 700;
+}
+
+/* Action */
+.screenplay-editor [data-type="action"] {
+  margin: 0.5em 0 0;
+}
+
+/* Character cue */
+.screenplay-editor [data-type="character"] {
+  text-transform: uppercase;
+  margin: 1em 0 0;
+  margin-left: 2.1in;
+}
+
+/* Dialogue */
+.screenplay-editor [data-type="dialogue"] {
+  margin: 0;
+  margin-left: 1.5in;
+  margin-right: 1.5in;
+}
+
+/* Parenthetical */
+.screenplay-editor [data-type="parenthetical"] {
+  margin: 0;
+  margin-left: 1.8in;
+  margin-right: 2in;
+}
+
+/* Transition */
+.screenplay-editor [data-type="transition"] {
+  text-transform: uppercase;
+  text-align: right;
+  margin: 1em 0 0;
+}
+
+/* Shot */
+.screenplay-editor [data-type="shot"] {
+  text-transform: uppercase;
+  margin: 1em 0 0;
+}
+
+/* Section heading */
+.screenplay-editor [data-type="section_heading"] {
+  font-weight: 700;
+  margin: 1.5em 0 0.5em;
+}
+
+/* Cursor placeholder for empty blocks */
+.screenplay-editor .tiptap p.is-editor-empty:first-child::before {
+  color: #aaa;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}

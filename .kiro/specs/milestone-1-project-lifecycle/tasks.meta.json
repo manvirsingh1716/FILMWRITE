@@ -1,0 +1,549 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add SQLite migration files": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460785765
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460801911
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795461405382
+      }
+    ],
+    "2.1 Create `packages/shared-contracts/src/ipc/projects.ts`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460785835
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460808442
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795461412605
+      }
+    ],
+    "2.3 Export new schemas from `packages/shared-contracts/src/ipc/index.ts` and `src/index.ts`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460785886
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795461435505
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795461471567
+      }
+    ],
+    "3. Implement Rust domain types": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460785944
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460814868
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795461420089
+      }
+    ],
+    "4. Implement app-level database infrastructure": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786037
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795461479812
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462065397
+      }
+    ],
+    "5. Implement project-level database infrastructure": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786102
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795461486890
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462077459
+      }
+    ],
+    "6.1 Create `src-tauri/src/infrastructure/fs.rs`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786150
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795461494177
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462085148
+      }
+    ],
+    "7. Implement `AppState` and application state management": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786206
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462092105
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462174915
+      }
+    ],
+    "8.1 Create `src-tauri/src/application/project_service.rs`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786268
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462182334
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462428726
+      }
+    ],
+    "9.1 Create `src-tauri/src/application/document_service.rs`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786332
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462188977
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462434992
+      }
+    ],
+    "10. Checkpoint — Rust backend compiles and tests pass": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786384
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462441465
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462563669
+      }
+    ],
+    "11.1 Create `src-tauri/src/commands/project.rs`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786447
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462571477
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462738483
+      }
+    ],
+    "11.2 Create `src-tauri/src/commands/document.rs`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786519
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462579020
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462748215
+      }
+    ],
+    "11.3 Update `src-tauri/src/commands/mod.rs` to declare and re-export `project` and `document` submodules": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786569
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462756309
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463108262
+      }
+    ],
+    "12. Wire `AppState` and new commands into `lib.rs`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786625
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463115710
+      }
+    ],
+    "13. Update Tauri capabilities": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786672
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463122187
+      }
+    ],
+    "14. Checkpoint — full Rust build succeeds": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786722
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463129998
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463399666
+      }
+    ],
+    "15. Implement frontend IPC wrapper additions": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786782
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463406151
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463739235
+      }
+    ],
+    "16.1 Create `apps/desktop/src/stores/projectStore.ts`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786838
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463414308
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463747693
+      }
+    ],
+    "17. Implement TanStack Query hooks": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786896
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463423485
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463754327
+      }
+    ],
+    "18. Implement `AppRouter`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460786956
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463761150
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463920764
+      }
+    ],
+    "19.1 Create `apps/desktop/src/features/projects/RecentProjectsList.tsx`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460787039
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463928042
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795464347207
+      }
+    ],
+    "19.2 Create `apps/desktop/src/features/projects/CreateProjectModal.tsx`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460787096
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463934446
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795464353061
+      }
+    ],
+    "19.4 Create `apps/desktop/src/features/projects/ProjectLibraryScreen.tsx`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460787153
+      },
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795464360654
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796304905917
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796305350068
+      }
+    ],
+    "20.1 Create `apps/desktop/src/features/workspace/WorkspaceTopBar.tsx`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460787208
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796304853996
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796305356619
+      }
+    ],
+    "20.2 Create `apps/desktop/src/features/workspace/DocumentListPanel.tsx`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460787261
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796304863761
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796305364724
+      }
+    ],
+    "20.4 Create `apps/desktop/src/features/workspace/WorkspaceShell.tsx`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460787316
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796305371366
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796305377263
+      }
+    ],
+    "21. Update `App.tsx` and wire `AppRouter`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460787381
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796305382759
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796305964464
+      }
+    ],
+    "22. Final checkpoint — application runs end-to-end": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795460787433
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796305972084
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796305978272
+      }
+    ],
+    "2. Implement shared-contracts IPC types": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795461471661
+      }
+    ],
+    "6. Implement filesystem infrastructure": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462085199
+      }
+    ],
+    "8. Implement `ProjectService`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462428787
+      }
+    ],
+    "9. Implement `DocumentService`": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795462435055
+      }
+    ],
+    "11. Implement Tauri command handlers": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463108323
+      }
+    ],
+    "16. Implement Zustand project store": [
+      {
+        "executionId": "5a199460-b723-4654-82b6-3fc66d823681",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795463747767
+      }
+    ],
+    "19. Implement the project library screen": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796305350138
+      }
+    ],
+    "20. Implement the workspace shell": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796305377328
+      }
+    ]
+  }
+}

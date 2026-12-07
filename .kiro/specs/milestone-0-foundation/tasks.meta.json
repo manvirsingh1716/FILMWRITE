@@ -1,0 +1,472 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Create monorepo root files": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319283
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452330910
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795453008408
+      }
+    ],
+    "2.1 Create Rust tooling config": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319350
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795453013638
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795453225165
+      }
+    ],
+    "2.2 Create JavaScript/TypeScript tooling config": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319388
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795453018850
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795453231676
+      }
+    ],
+    "3.1 Scaffold shared-contracts package": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319427
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795453242266
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795453771087
+      }
+    ],
+    "3.2 Implement IPC types and error contract": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319458
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795453787893
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795454432837
+      }
+    ],
+    "4. Create screenplay-model and screenplay-editor stub packages": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319499
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795453247593
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795453777167
+      }
+    ],
+    "5.1 Create apps/desktop package and Vite config": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319541
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795454445358
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795455042626
+      }
+    ],
+    "5.2 Create TypeScript configs for apps/desktop": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319612
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795455048262
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795456764032
+      }
+    ],
+    "5.3 Create Tailwind and global styles": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319655
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795455053866
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795456770102
+      }
+    ],
+    "6.1 Create src-tauri Cargo.toml and build.rs": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319707
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795455059349
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795456776245
+      }
+    ],
+    "6.2 Create tauri.conf.json and capabilities": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319754
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795456789914
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795456999961
+      }
+    ],
+    "6.3 Create Rust module stubs": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319810
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795456796641
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795457007405
+      }
+    ],
+    "6.4 Implement AppError enum": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319871
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795456803608
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795457015070
+      }
+    ],
+    "6.5 Implement the ping command": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319925
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795457020852
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795457060813
+      }
+    ],
+    "6.6 Wire lib.rs and register the ping command": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452319977
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795457066764
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795457706108
+      }
+    ],
+    "7. Checkpoint — Rust backend compiles cleanly": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452320032
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795457712481
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795457803073
+      }
+    ],
+    "8.1 Create the typed IPC wrapper": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452320089
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795457809473
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795457853565
+      }
+    ],
+    "8.2 Create App.tsx and main entry point": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452320145
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795457860573
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795458141349
+      }
+    ],
+    "9. Download and place Courier Prime font files": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452320196
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795457866534
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795458146724
+      }
+    ],
+    "10.1 Write ping command unit tests": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452320234
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795458158903
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795458241161
+      }
+    ],
+    "10.2 Write AppError serialization tests": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452320273
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795458165484
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795458248113
+      }
+    ],
+    "11. Checkpoint — TypeScript compiles and lints cleanly": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452320312
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795458253965
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795458936097
+      }
+    ],
+    "12. Create ADR documents": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452320362
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795458941686
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795459142162
+      }
+    ],
+    "13. Create GitHub Actions CI workflow": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452320411
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795458947212
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795459148209
+      }
+    ],
+    "14. Final checkpoint — full exit gate": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795452320458
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795459154857
+      },
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795459559700
+      }
+    ],
+    "2. Add tooling configuration files": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795453231708
+      }
+    ],
+    "3. Create shared-contracts package": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795454432883
+      }
+    ],
+    "5. Scaffold Tauri desktop app configuration": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795456770149
+      }
+    ],
+    "6. Create the Rust backend skeleton": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795457706179
+      }
+    ],
+    "8. Create the React frontend skeleton": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795458141406
+      }
+    ],
+    "10. Write Rust unit tests": [
+      {
+        "executionId": "97369be0-a2ed-4777-8412-c85ca9590088",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1795458248164
+      }
+    ]
+  }
+}

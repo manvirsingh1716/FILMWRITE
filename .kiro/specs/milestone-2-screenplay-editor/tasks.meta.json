@@ -1,0 +1,228 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add SQLite migration for screenplay content storage": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541256
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306555970
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306610330
+      }
+    ],
+    "2. Add `DocumentContent` domain type and `DocumentRow` to Rust domain layer": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541310
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306616764
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306997279
+      }
+    ],
+    "4. Implement `DocumentService::save_document` and `load_document`": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541357
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796307004624
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796307134868
+      }
+    ],
+    "5. Add `save_document` and `load_document` Tauri commands": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541399
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796307140212
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796307144926
+      }
+    ],
+    "6. Add document IPC schemas to `shared-contracts`": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541440
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796307155225
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796307570770
+      }
+    ],
+    "8. Install Tiptap 3 dependencies in `screenplay-editor` and `desktop`": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541481
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796307624317
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796314568477
+      }
+    ],
+    "9. Implement the `ScreenplayDocument` root node extension": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541518
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796314574350
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796325524864
+      }
+    ],
+    "15. Checkpoint — Verify extension compilation and keyboard tests pass": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541555
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796325534123
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796325626758
+      }
+    ],
+    "17. Add save-status state to `projectStore`": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541590
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796325632790
+      }
+    ],
+    "18. Update `WorkspaceTopBar` to show save status": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541653
+      },
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796325641120
+      }
+    ],
+    "19. Implement `SaveStatusIndicator` component": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541715
+      },
+      {
+        "executionId": "de4b3301-56e6-46ba-9a78-65c499f344f2",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796325766506
+      }
+    ],
+    "21. Implement `ScreenplayEditor` component": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541754
+      },
+      {
+        "executionId": "de4b3301-56e6-46ba-9a78-65c499f344f2",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796325773246
+      },
+      {
+        "executionId": "de4b3301-56e6-46ba-9a78-65c499f344f2",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796325776961
+      }
+    ],
+    "22. Mount `ScreenplayEditor` in `WorkspaceShell` and add screenplay CSS": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541797
+      },
+      {
+        "executionId": "de4b3301-56e6-46ba-9a78-65c499f344f2",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796325782804
+      },
+      {
+        "executionId": "de4b3301-56e6-46ba-9a78-65c499f344f2",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796325787997
+      }
+    ],
+    "23. Final checkpoint — Full integration verified": [
+      {
+        "executionId": "c272cff3-aa0b-43e8-903c-2bb1d172456f",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796306541838
+      },
+      {
+        "executionId": "de4b3301-56e6-46ba-9a78-65c499f344f2",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796325794708
+      },
+      {
+        "executionId": "de4b3301-56e6-46ba-9a78-65c499f344f2",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796325799387
+      }
+    ]
+  }
+}
