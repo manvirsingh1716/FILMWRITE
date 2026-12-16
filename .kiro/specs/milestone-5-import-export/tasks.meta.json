@@ -6,6 +6,11 @@
         "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796643103062
+      },
+      {
+        "executionId": "9a32f1d4-5bfa-4e55-b8bb-f7f0bd03e256",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796652929646
       }
     ],
     "1.2 Add `zip = \"2\"` and dev `proptest = \"1\"` to workspace `Cargo.toml`; confirm `cargo check` passes with empty stubs": [
@@ -13,6 +18,11 @@
         "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796643103128
+      },
+      {
+        "executionId": "9a32f1d4-5bfa-4e55-b8bb-f7f0bd03e256",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796652936547
       }
     ],
     "2.1 Implement `model.rs`: `AstBlock` (incl. `AsAction`, `Dropped`), `TitlePageAst`, `FountainAst`, `PositionedBlock`, `ImportWarning`, `WarningKind`, `ParseMode` exactly per design §Data models": [
@@ -20,6 +30,11 @@
         "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796643103183
+      },
+      {
+        "executionId": "9a32f1d4-5bfa-4e55-b8bb-f7f0bd03e256",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796652948159
       }
     ],
     "2.2 Add `ImportWarning`, `WarningKind`, `ElementCounts`, `ExportWarning` TS types to `packages/shared-contracts` with kind → icon mapping helper for the review dialog": [
@@ -27,6 +42,11 @@
         "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796643103247
+      },
+      {
+        "executionId": "9a32f1d4-5bfa-4e55-b8bb-f7f0bd03e256",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796652948739
       }
     ],
     "3.1 Implement `parse_fountain(source, ParseMode)` line loop per the design pseudocode: blank-line block splitting, title-page section detection (`Title:`/`Credit:`/`Author:`/… keys, multi-line values, unknown keys → `notes` + warning), dropped constructs (`[[ ]]`, `/* */`, `===`/`***` with warnings), section levels 1–6, centered `>text<` → `AsAction`, forced `. @ > !` sigils, scene-prefix match (case-insensitive, `#N#` suffix warn+strip), ALL-CAPS transition (`TO:`), shot keyword list, character detection with non-blank-next-line rule and dual `^` warning, `dialogue-consume` splitting parentheticals and joining consecutive lines with `\\n`": [
@@ -188,6 +208,20 @@
         "executionId": "efa3123e-b662-4222-afc1-d35be3b2d3aa",
         "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
         "timestamp": 1796643104347
+      }
+    ],
+    "1. Scaffold fountain module and add dependencies": [
+      {
+        "executionId": "9a32f1d4-5bfa-4e55-b8bb-f7f0bd03e256",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796652936597
+      }
+    ],
+    "2. Define fountain AST and warning types": [
+      {
+        "executionId": "9a32f1d4-5bfa-4e55-b8bb-f7f0bd03e256",
+        "chatSessionId": "sess_7fb74aec-409a-4fe6-ab1b-9dbd0c1f2686",
+        "timestamp": 1796652948780
       }
     ]
   }

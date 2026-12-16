@@ -254,6 +254,71 @@ fn row_to_document(row: &sqlx::sqlite::SqliteRow) -> Result<Document, AppError> 
     })
 }
 
+// ─── Title page CRUD ─────────────────────────────────────────────────────────
+
+use crate::infrastructure::fountain::TitlePageAst;
+
+/// Upsert the title page fields for a document.
+pub async fn save_title_page(
+    pool: &SqlitePool,
+    doc_id: &Uuid,
+    data: &TitlePageAst,
+) -> Result<(), AppError> {
+    let id = doc_id.to_string();
+    let now = OffsetDateTime::now_utc()
+        .format(&time::format_description::well_known::Rfc3339)
+        .map_err(|e| AppError::Serialization(e.to_string()))?;
+    sqlx::query(
+        "INSERT INTO title_page (doc_id, title, credit, author, source, draft_date, contact, notes, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(doc_id) DO UPDATE SET
+             title      = excluded.title,
+             credit     = excluded.credit,
+             author     = excluded.author,
+             source     = excluded.source,
+             draft_date = excluded.draft_date,
+             contact    = excluded.contact,
+             notes      = excluded.notes,
+             updated_at = excluded.updated_at",
+    )
+    .bind(&id)
+    .bind(&data.title)
+    .bind(&data.credit)
+    .bind(&data.author)
+    .bind(&data.source)
+    .bind(&data.draft_date)
+    .bind(&data.contact)
+    .bind(&data.notes)
+    .bind(&now)
+    .execute(pool)
+    .await?;
+    Ok(())
+}
+
+/// Load title page fields for a document. Returns default fields if not found.
+pub async fn load_title_page(pool: &SqlitePool, doc_id: &Uuid) -> Result<TitlePageAst, AppError> {
+    let id = doc_id.to_string();
+    let row = sqlx::query("SELECT title, credit, author, source, draft_date, contact, notes FROM title_page WHERE doc_id = ?")
+        .bind(&id)
+        .fetch_optional(pool)
+        .await?;
+    Ok(match row {
+        Some(r) => {
+            use sqlx::Row;
+            TitlePageAst {
+                title:      r.try_get("title").unwrap_or_default(),
+                credit:     r.try_get("credit").unwrap_or_default(),
+                author:     r.try_get("author").unwrap_or_default(),
+                source:     r.try_get("source").unwrap_or_default(),
+                draft_date: r.try_get("draft_date").unwrap_or_default(),
+                contact:    r.try_get("contact").unwrap_or_default(),
+                notes:      r.try_get("notes").unwrap_or_default(),
+            }
+        }
+        None => TitlePageAst::default(),
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -336,3 +401,4 @@ mod tests {
         assert_eq!(renamed.id, original_id, "document ID must not change on rename");
     }
 }
+
