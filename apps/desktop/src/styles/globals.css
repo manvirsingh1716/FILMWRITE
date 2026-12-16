@@ -253,7 +253,7 @@ body {
 .screenplay-character {
   text-transform: uppercase;
   margin: 1em 0 0;
-  padding-left: 2in; /* ~center of a 60-char action column */
+  margin-left: 2.1in;
 }
 
 /* Dialogue */

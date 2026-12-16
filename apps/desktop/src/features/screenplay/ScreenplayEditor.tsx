@@ -33,6 +33,7 @@ import { registerActiveEditor } from './editorRegistry'
 import { createEmptyScreenplay, wordCount } from '@framewright/screenplay-model'
 import type { ScreenplayDocument } from '@framewright/screenplay-model'
 import { useProjectStore } from '@/stores'
+import { usePageBreaks } from './PagedCanvas'
 
 interface Props {
   projectId: string
@@ -69,6 +70,7 @@ export function ScreenplayEditor({ projectId: _projectId, docId, initialContent,
   const editorRef = useRef<Editor | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const [, forceUpdate] = useState(0)
+  usePageBreaks(containerRef)
 
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const maxTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)

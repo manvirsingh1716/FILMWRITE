@@ -132,7 +132,7 @@ export function WorkspaceShell() {
                 minHeight: '11in',
                 backgroundColor: 'var(--color-page-bg)',
                 boxShadow: 'var(--shadow-page)',
-                padding: '1in 1in 2in 1.5in',
+                padding: '1in 1in 1in 1.5in',
                 boxSizing: 'border-box',
               }}
             >
