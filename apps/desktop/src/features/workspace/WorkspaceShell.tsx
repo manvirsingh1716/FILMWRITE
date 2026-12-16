@@ -121,24 +121,19 @@ export function WorkspaceShell() {
           style={{
             flex: 1,
             overflowY: 'auto',
-            overflowX: 'auto',
             backgroundColor: 'var(--color-canvas-bg)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
           }}
         >
           {activeDocument != null ? (
             <div
               style={{
-                margin: '2rem auto 4rem',
+                margin: '2rem auto 6rem',
                 width: '8.5in',
                 minHeight: '11in',
                 backgroundColor: 'var(--color-page-bg)',
                 boxShadow: 'var(--shadow-page)',
-                padding: '1in 1in 1in 1.5in',
+                padding: '1in 1in 2in 1.5in',
                 boxSizing: 'border-box',
-                position: 'relative',
               }}
             >
               <DocumentEditorContainer project={activeProject} document={activeDocument} />
