@@ -74,9 +74,9 @@ export function WorkspaceShell() {
       style={{ display: 'flex', flexDirection: 'column' }}
     >
       <WorkspaceTopBar project={activeProject} activeDocument={activeDocument} />
-      {activeDocument != null && findReplaceVisible && <FindReplaceBar />}
+      {findReplaceVisible && <FindReplaceBar />}
       <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
-        {activeDocument != null && !focusMode && (
+        {!focusMode && (
           <aside
             className="collapsible-sidebar"
             style={{
@@ -120,22 +120,25 @@ export function WorkspaceShell() {
           className="main-canvas"
           style={{
             flex: 1,
-            display: 'flex',
-            overflow: 'auto',
+            overflowY: 'auto',
+            overflowX: 'auto',
             backgroundColor: 'var(--color-canvas-bg)',
-            justifyContent: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
           }}
         >
           {activeDocument != null ? (
             <div
               style={{
-                margin: '2rem auto',
+                margin: '2rem auto 4rem',
                 width: '8.5in',
                 minHeight: '11in',
                 backgroundColor: 'var(--color-page-bg)',
                 boxShadow: 'var(--shadow-page)',
                 padding: '1in 1in 1in 1.5in',
                 boxSizing: 'border-box',
+                position: 'relative',
               }}
             >
               <DocumentEditorContainer project={activeProject} document={activeDocument} />

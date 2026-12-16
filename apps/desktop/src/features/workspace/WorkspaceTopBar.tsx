@@ -27,7 +27,6 @@ function SaveIndicator({ status, error }: { status: SaveStatus; error: string | 
         : status === 'error'
           ? `Save failed: ${error ?? 'unknown'}`
           : ''
-
   const color =
     status === 'saving'
       ? 'var(--color-save-saving)'
@@ -36,7 +35,6 @@ function SaveIndicator({ status, error }: { status: SaveStatus; error: string | 
         : status === 'error'
           ? 'var(--color-save-error)'
           : 'transparent'
-
   return (
     <span aria-live="polite" style={{ fontSize: '0.75rem', color, transition: 'color 200ms' }}>
       {text}
@@ -57,8 +55,8 @@ function StatsBadge() {
       }}
       title={`${String(stats.words)} words · ${stats.exact ? '' : '≈'}${String(stats.pages)} pages · ≈${String(stats.approxRuntimeMin)} min runtime`}
     >
-      {stats.words} words · {stats.exact ? '' : '≈'}
-      {stats.pages}p · ≈{stats.approxRuntimeMin} min
+      {String(stats.words)} words · {stats.exact ? '' : '≈'}
+      {String(stats.pages)}p · ≈{String(stats.approxRuntimeMin)} min
     </span>
   )
 }
@@ -83,171 +81,186 @@ export function WorkspaceTopBar({ project, activeDocument }: Props) {
   const isMac = typeof navigator !== 'undefined' && /mac/i.test(navigator.userAgent)
   const modKey = isMac ? '⌘' : 'Ctrl+'
 
-  return (
-    <header
-      style={{
-        height: '48px',
-        display: 'flex',
-        alignItems: 'center',
-        padding: '0 1rem',
-        gap: '0.5rem',
-        borderBottom: '1px solid var(--color-border-default)',
-        backgroundColor: 'var(--color-bg-secondary)',
-        flexShrink: 0,
-      }}
-    >
-      {!focusMode && (
-        <button
-          onClick={closeProject}
-          style={{
-            background: 'none',
-            border: 'none',
-            cursor: 'pointer',
-            color: 'var(--color-text-muted)',
-            fontSize: '0.875rem',
-            padding: '0.25rem 0.5rem',
-            borderRadius: 'var(--radius-sm)',
-          }}
-          aria-label="Back to project library"
-          title="Back to library"
-        >
-          ←
-        </button>
-      )}
-      {!focusMode && (
-        <span
-          style={{ fontWeight: 600, color: 'var(--color-text-primary)', fontSize: '0.9375rem' }}
-        >
-          {project.name}
-        </span>
-      )}
-      {activeDocument != null && !focusMode && (
-        <>
-          <span style={{ color: 'var(--color-text-muted)' }}>/</span>
-          <span style={{ color: 'var(--color-text-secondary)', fontSize: '0.9375rem' }}>
-            {activeDocument.name}
-          </span>
-        </>
-      )}
+  const btnStyle = (accent = false): React.CSSProperties => ({
+    padding: '0.25rem 0.625rem',
+    fontSize: '0.75rem',
+    border: accent ? 'none' : '1px solid var(--color-border-default)',
+    borderRadius: 'var(--radius-md)',
+    background: accent ? 'var(--color-accent)' : 'transparent',
+    color: accent ? 'var(--color-text-on-accent)' : 'var(--color-text-secondary)',
+    cursor: 'pointer',
+    fontWeight: accent ? 600 : 400,
+  })
 
-      {activeDocument != null && (
+  return (
+    <>
+      <header
+        style={{
+          height: '48px',
+          display: 'flex',
+          alignItems: 'center',
+          padding: '0 1rem',
+          gap: '0.5rem',
+          borderBottom: '1px solid var(--color-border-default)',
+          backgroundColor: 'var(--color-bg-secondary)',
+          flexShrink: 0,
+          overflow: 'hidden',
+        }}
+      >
+        {/* Left: back + project/document breadcrumb */}
+        {!focusMode && (
+          <button
+            onClick={closeProject}
+            style={{
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              color: 'var(--color-text-muted)',
+              fontSize: '0.875rem',
+              padding: '0.25rem 0.5rem',
+              borderRadius: 'var(--radius-sm)',
+              flexShrink: 0,
+            }}
+            aria-label="Back to project library"
+            title="Back to library"
+          >
+            ←
+          </button>
+        )}
+        {!focusMode && (
+          <span
+            style={{
+              fontWeight: 600,
+              color: 'var(--color-text-primary)',
+              fontSize: '0.9375rem',
+              flexShrink: 0,
+            }}
+          >
+            {project.name}
+          </span>
+        )}
+        {activeDocument != null && !focusMode && (
+          <>
+            <span style={{ color: 'var(--color-text-muted)', flexShrink: 0 }}>/</span>
+            <span
+              style={{
+                color: 'var(--color-text-secondary)',
+                fontSize: '0.9375rem',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {activeDocument.name}
+            </span>
+          </>
+        )}
+
+        {/* Right: action buttons */}
         <div
-          className="topbar-secondary"
-          style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', marginLeft: '0.75rem' }}
+          style={{
+            marginLeft: 'auto',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.375rem',
+            flexShrink: 0,
+          }}
         >
-          <ElementMenu />
-          <button
-            onClick={() => {
-              setFindReplaceMode('find')
-              setFindReplaceVisible(true)
-            }}
-            style={{
-              padding: '0.25rem 0.625rem',
-              fontSize: '0.75rem',
-              border: '1px solid var(--color-border-default)',
-              borderRadius: 'var(--radius-md)',
-              background: 'transparent',
-              color: 'var(--color-text-secondary)',
-              cursor: 'pointer',
-            }}
-            title={`Find (${modKey}F)`}
-            aria-label="Find in screenplay"
-          >
-            🔍
-          </button>
-          <button
-            onClick={toggleFocusMode}
-            style={{
-              padding: '0.25rem 0.625rem',
-              fontSize: '0.75rem',
-              border: '1px solid var(--color-border-default)',
-              borderRadius: 'var(--radius-md)',
-              background: focusMode ? 'var(--color-accent)' : 'transparent',
-              color: focusMode ? 'var(--color-text-on-accent)' : 'var(--color-text-secondary)',
-              cursor: 'pointer',
-            }}
-            title={`Focus mode (${modKey}Shift+F)`}
-            aria-label="Toggle focus mode"
-            aria-pressed={focusMode}
-          >
-            {focusMode ? '⤢ Exit Focus' : 'Focus'}
-          </button>
+          {activeDocument != null && <ElementMenu />}
+          {activeDocument != null && (
+            <button
+              onClick={() => {
+                setFindReplaceMode('find')
+                setFindReplaceVisible(true)
+              }}
+              style={btnStyle()}
+              title={`Find (${modKey}F)`}
+              aria-label="Find in screenplay"
+            >
+              🔍
+            </button>
+          )}
           <button
             onClick={() => {
               setShowImport(true)
             }}
-            style={{
-              padding: '0.25rem 0.625rem',
-              fontSize: '0.75rem',
-              border: '1px solid var(--color-border-default)',
-              borderRadius: 'var(--radius-md)',
-              background: 'transparent',
-              color: 'var(--color-text-secondary)',
-              cursor: 'pointer',
-            }}
-            title="Import Fountain or text file"
+            style={btnStyle()}
+            title="Import Fountain or text"
             aria-label="Import screenplay"
           >
             Import
           </button>
+          {activeDocument != null && (
+            <>
+              <button
+                onClick={() => {
+                  setShowPreview(true)
+                }}
+                style={btnStyle()}
+                title="Print preview"
+                aria-label="Print preview"
+              >
+                Preview
+              </button>
+              <button
+                onClick={() => {
+                  setShowExport(true)
+                }}
+                style={btnStyle(true)}
+                title="Export as PDF"
+                aria-label="Export as PDF"
+              >
+                Export PDF
+              </button>
+            </>
+          )}
           <button
             onClick={() => {
               setShowBackup(true)
             }}
-            style={{
-              padding: '0.25rem 0.625rem',
-              fontSize: '0.75rem',
-              border: '1px solid var(--color-border-default)',
-              borderRadius: 'var(--radius-md)',
-              background: 'transparent',
-              color: 'var(--color-text-secondary)',
-              cursor: 'pointer',
-            }}
+            style={btnStyle()}
             title="Backup project"
             aria-label="Backup project"
           >
             ⋯
           </button>
           <button
-            onClick={() => {
-              setShowPreview(true)
-            }}
+            onClick={toggleFocusMode}
             style={{
-              padding: '0.25rem 0.625rem',
-              fontSize: '0.75rem',
-              border: '1px solid var(--color-border-default)',
-              borderRadius: 'var(--radius-md)',
-              background: 'transparent',
-              color: 'var(--color-text-secondary)',
-              cursor: 'pointer',
+              ...btnStyle(),
+              background: focusMode ? 'var(--color-accent)' : 'transparent',
+              color: focusMode ? 'var(--color-text-on-accent)' : 'var(--color-text-secondary)',
             }}
-            title="Print preview"
-            aria-label="Print preview"
+            title={`Focus mode (${modKey}Shift+F)`}
+            aria-label="Toggle focus mode"
+            aria-pressed={focusMode}
           >
-            Preview
+            {focusMode ? '⤢' : 'Focus'}
           </button>
           <button
             onClick={() => {
-              setShowExport(true)
+              setShowSettings(true)
             }}
             style={{
-              padding: '0.25rem 0.75rem',
-              fontSize: '0.75rem',
+              background: 'none',
               border: 'none',
-              borderRadius: 'var(--radius-md)',
-              background: 'var(--color-accent)',
-              color: 'var(--color-text-on-accent)',
               cursor: 'pointer',
-              fontWeight: 600,
+              color: 'var(--color-text-muted)',
+              fontSize: '1rem',
+              padding: '0.25rem 0.375rem',
+              borderRadius: 'var(--radius-sm)',
             }}
-            title="Export as PDF"
-            aria-label="Export as PDF"
+            aria-label="Settings"
+            title="Settings"
           >
-            Export PDF
+            ⚙
           </button>
+          {activeDocument != null && <StatsBadge />}
+          <SaveIndicator status={saveStatus} error={saveError} />
         </div>
-      )}
+      </header>
 
+      {/* Modals — rendered outside the header so they can cover the full screen */}
       {showExport && activeProject != null && activeDocument != null && (
         <ExportDialog
           project={activeProject}
@@ -279,7 +292,6 @@ export function WorkspaceTopBar({ project, activeDocument }: Props) {
           }}
         />
       )}
-
       {showSettings && (
         <SettingsScreen
           onClose={() => {
@@ -287,28 +299,6 @@ export function WorkspaceTopBar({ project, activeDocument }: Props) {
           }}
         />
       )}
-      <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        {activeDocument != null && <StatsBadge />}
-        <button
-          onClick={() => {
-            setShowSettings(true)
-          }}
-          style={{
-            background: 'none',
-            border: 'none',
-            cursor: 'pointer',
-            color: 'var(--color-text-muted)',
-            fontSize: '1rem',
-            padding: '0.25rem 0.375rem',
-            borderRadius: 'var(--radius-sm)',
-          }}
-          aria-label="Settings"
-          title="Settings"
-        >
-          ⚙
-        </button>
-        <SaveIndicator status={saveStatus} error={saveError} />
-      </div>
-    </header>
+    </>
   )
 }

@@ -253,21 +253,21 @@ body {
 .screenplay-character {
   text-transform: uppercase;
   margin: 1em 0 0;
-  margin-left: 2.1in;
+  padding-left: 2in; /* ~center of a 60-char action column */
 }
 
 /* Dialogue */
 .screenplay-dialogue {
   margin: 0;
-  margin-left: 1.5in;
-  margin-right: 1.5in;
+  padding-left: 1in;
+  padding-right: 1in;
 }
 
 /* Parenthetical */
 .screenplay-parenthetical {
   margin: 0;
-  margin-left: 1.8in;
-  margin-right: 2in;
+  padding-left: 1.25in;
+  padding-right: 1.75in;
 }
 
 /* Transition — right aligned */
@@ -457,4 +457,65 @@ body {
   color: var(--color-text-muted);
   font-size: 10px;
   margin-right: 6px;
+}
+
+/* =========================================================
+   Screenplay page canvas — continuous scroll with page markers
+   ========================================================= */
+
+/* The main writing canvas background */
+.main-canvas {
+  background-color: var(--color-canvas-bg);
+}
+
+/* Each logical screenplay page in the editor */
+.screenplay-page {
+  margin: 1.5rem auto 0;
+  width: 8.5in;
+  min-height: 11in;
+  background-color: var(--color-page-bg);
+  box-shadow: var(--shadow-page);
+  padding: 1in 1in 1in 1.5in;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Page number badge (top-right of each page) */
+.screenplay-page::after {
+  content: attr(data-page-number);
+  position: absolute;
+  top: 0.5in;
+  right: 0.5in;
+  font-family: var(--font-family-mono);
+  font-size: 12pt;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+/* Visual page-break line between pages */
+.page-break-indicator {
+  width: 8.5in;
+  margin: 0 auto;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-border-strong) 0px,
+    var(--color-border-strong) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  position: relative;
+}
+.page-break-indicator::after {
+  content: 'Page ' attr(data-next-page);
+  position: absolute;
+  right: 0;
+  top: -10px;
+  font-size: 9px;
+  color: var(--color-text-muted);
+  font-family: var(--font-family-ui);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--color-canvas-bg);
+  padding: 0 4px;
 }
